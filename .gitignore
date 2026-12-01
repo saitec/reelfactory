@@ -1,0 +1,52 @@
+# depend + what is born at installation (npm install → engine/setup.mjs)
+node_modules/
+engine/vendor/
+engine/fonts/
+engine/audio/samples/*.wav
+
+# Data is running
+jobs/
+_out_test/
+**/.hyperframes/
+**/scene/lib/
+*.log
+
+# The secret
+.env
+.env.*
+
+# private reference material (reference video, source manifest, unsealed log), not put on repo
+templates/ref/
+templates/private/
+templates/sources/
+
+# internal testing (builder, runner, brief agent)
+tests/
+
+# site: build + demo video (created using node site/build.mjs) and script push to private server
+site/dist/
+site/shots/
+site/.build-cache.json
+site/.og-source
+site/.publish.lock/
+site/deploy.sh
+site/publish.sh
+
+# Configure the machine/agent
+.claude/
+
+# python
+__pycache__/
+*.pyc
+engine/audio/samples/voices/
+jobs/*/audio/
+_pr/
+_plans/
+_final/
+
+# ReelFactory Edit: environment + model + font set up at the time of installation (node edit/setup.mjs), run data
+edit/.venv/
+edit/askeditor/models/
+edit/askeditor/.cache/
+edit/askeditor/fonts/BeVietnamPro/
+edits/

@@ -1,0 +1,16 @@
+{
+  "music": { "style": "chill", "gain": -8 },
+  "sfx": [
+    { "t": 0.05, "name": "paper", "gain": -9 },
+    { "t": 1.1, "name": "thud", "gain": -10 },
+    { "t": 2.0, "name": "swoosh", "gain": -11 },
+    { "t": 2.85, "name": "click", "gain": -8 },
+    { "t": 3.0, "name": "pop", "gain": -12 },
+    { "t": 3.6, "name": "pop", "gain": -12, "seed": 2 },
+    { "t": 4.2, "name": "pop", "gain": -12, "seed": 3 },
+    { "t": 4.6, "name": "typing", "gain": -11 },
+    { "t": 5.7, "name": "stamp", "gain": -5 },
+    { "t": 6.0, "name": "pop", "gain": -8, "seed": 4 }
+  ],
+  "voice": null
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/vendor/gsap.min.js"></script>
+<script src="./lib/runtime/scene.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#050B08; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden;
+    background-color:#050B08;
+    background-image: repeating-linear-gradient(0deg, #0E1F16 0 2px, transparent 2px 54px), repeating-linear-gradient(90deg, #0E1F16 0 2px, transparent 2px 54px); }
+  #halo { position:absolute; left:140px; top:560px; width:800px; height:800px; border-radius:50%; background:#22E27A; opacity:0.04; }
+  .mono { font-family:'JetBrains Mono'; letter-spacing:0.12em; }
+  .head { font-family:'Barlow Condensed'; font-weight:800; text-transform:uppercase; }
+  #labels { position:absolute; left:54px; right:54px; top:160px; height:40px; display:flex; justify-content:space-between; align-items:center; color:#22E27A; font-size:30px; }
+  #dot { display:inline-block; width:18px; height:18px; border-radius:50%; background:#22E27A; margin-right:14px; box-shadow:0 0 14px #22E27A; }
+  .tl { position:absolute; left:54px; font-size:122px; line-height:1.08; color:#F2F7F3; white-space:nowrap; }
+  .chunk { display:inline-block; }
+  #card { position:absolute; left:54px; right:54px; top:480px; height:940px; border:2px solid #143524; border-radius:14px; background:rgba(34,226,122,0.06); overflow:hidden; }
+  #cardTop { position:absolute; left:34px; right:34px; top:28px; display:flex; justify-content:space-between; color:#8FB9A0; font-size:30px; }
+  #big { position:absolute; left:34px; top:80px; font-family:'JetBrains Mono'; font-weight:800; color:#F2F7F3; text-shadow:0 0 18px rgba(34,226,122,.55), 0 0 40px rgba(34,226,122,.25); }
+  #bigUnit { font-size:0.42em; color:#8FB9A0; margin-left:18px; letter-spacing:0.05em; }
+  #legend { position:absolute; left:34px; bottom:70px; display:flex; gap:40px; color:#8FB9A0; font-size:28px; }
+  #legend i { display:inline-block; width:34px; height:6px; vertical-align:middle; margin-right:12px; }
+  #note { position:absolute; right:34px; bottom:24px; color:#8FB9A0; font-size:28px; letter-spacing:0.02em; }
+  #strip { position:absolute; left:54px; right:54px; top:1460px; height:134px; }
+  #cmd { position:absolute; left:54px; top:1632px; color:#22E27A; font-size:32px; letter-spacing:0.02em; }
+  #cta { position:absolute; left:54px; right:54px; top:1622px; height:76px; border-radius:16px; background:#22E27A; color:#050B08; font-size:38px; font-weight:800; display:flex; align-items:center; justify-content:center; letter-spacing:0.08em; overflow:hidden; }
+  #shine { position:absolute; top:0; bottom:0; width:120px; background:rgba(255,255,255,.45); transform:skewX(-20deg); }
+  #ticker { position:absolute; left:0; right:0; top:1726px; height:52px; border-top:2px solid #143524; border-bottom:2px solid #143524; overflow:hidden; }
+  #tickRow { position:absolute; top:8px; white-space:nowrap; color:#F2F7F3; font-size:28px; }
+  #candles { position:absolute; left:0; right:0; top:1800px; height:76px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1080" data-height="1920">
+  <div id="halo"></div>
+  <div id="labels" class="mono"><span><span id="dot"></span>@5AITEC</span><span>FACTORY · MATH</span></div>
+  <div class="tl head" style="top:226px"><span class="chunk" id="h1" style="color:#22E27A">1 CARD</span><span class="chunk" id="h2">&nbsp;A DAY</span></div>
+  <div class="tl head" style="top:358px"><span class="chunk" id="h3" style="color:#F2C94C">300 REELS</span><span class="chunk" id="h4">&nbsp;A MONTH</span></div>
+  <div id="card">
+    <div id="sweep" style="position:absolute;top:0;bottom:0;width:6px;background:#22E27A;box-shadow:0 0 30px #22E27A;opacity:0"></div>
+    <div id="cardTop" class="mono"><span>REELS SHIPPED</span><span id="dayLbl">DAY 00 / 30</span></div>
+    <div id="big"><span id="bigNum">0</span><span id="bigUnit" class="mono">REELS</span></div>
+    <svg id="chart" width="972" height="940" style="position:absolute;left:0;top:0"></svg>
+    <div id="legend" class="mono"><span><i style="background:#22E27A"></i>FACTORY</span><span><i style="background:repeating-linear-gradient(90deg,#8FB9A0 0 8px,transparent 8px 14px)"></i>BY HAND</span></div>
+    <div id="note" class="mono">* 1 card a day, 10 styles each</div>
+  </div>
+  <svg id="strip" width="972" height="134"></svg>
+  <div id="cmd" class="mono"><span id="cmdTxt"></span><span id="caret" style="display:inline-block;width:18px;height:34px;background:#22E27A;vertical-align:-6px;margin-left:4px"></span></div>
+  <div id="cta" class="mono"><div id="shine"></div><span>BUILD YOURS · 5AITEC.COM</span></div>
+  <div id="ticker"><div id="tickRow" class="mono"></div></div>
+  <svg id="candles" width="1080" height="76"></svg>
+</div>
+<script>
+const P = VideoScene.prog, E = VideoScene.ease, L = VideoScene.lerp;
+const N = 30;
+const VAL = Array.from({ length: N + 1 }, (_, d) => 10 * d);     // factory: 10 reels a day
+const BASE = Array.from({ length: N + 1 }, (_, d) => d);         // by hand: 1 reel a day
+const TOTAL = VAL[N];                                            // 300 = 30 by hand + 270 extra
+const CW = 972, X0 = 120, X1 = 930, Y0 = 860, Y1 = 330, YMAX = 330;
+const xs = (d) => X0 + (X1 - X0) * d / N, ys = (v) => Y0 - (Y0 - Y1) * v / YMAX;
+const CMD = '> node cli.mjs make --template 009';
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const r = VideoScene.rng(9);
+const CANDLES = Array.from({ length: 140 }, (_, i) => ({ up: r() > 0.35, h: 10 + r() * 34, w: Math.sin(i * 0.35) * 12 }));
+const TICK = [['CARD IN', 1], ['SCRIPT OK', 1], ['SCENE CODED', 1], ['16 FRAMES CHECKED', 1], ['SLOP', -1], ['DRAFTS READY', 1], ['NOTES BECOME RULES', 1]];
+const tri = (up) => `<svg width="22" height="18" style="vertical-align:middle;margin:0 10px 0 6px"><path d="${up > 0 ? 'M11,2 L20,16 L2,16 Z' : 'M2,2 L20,2 L11,16 Z'}" fill="${up > 0 ? '#22E27A' : '#FF5A5A'}"/></svg>`;
+
+VideoScene.define({
+  duration: 8, fps: 30, width: 1080, height: 1920,
+  setup() {
+    const c = document.getElementById('chart');
+    const grid = [100, 200, 300].map((v) => `<line x1="${X0}" x2="${X1}" y1="${ys(v)}" y2="${ys(v)}" stroke="#143524" stroke-width="2"/><text id="ax${v}" x="${X0 - 16}" y="${ys(v) + 9}" text-anchor="end" font-family="JetBrains Mono" font-size="30" fill="#8FB9A0">${v}</text>`).join('');
+    const line = 'M' + VAL.map((v, d) => `${xs(d)},${ys(v)}`).join(' L');
+    const base = 'M' + BASE.map((v, d) => `${xs(d)},${ys(v)}`).join(' L');
+    c.innerHTML = `
+      <defs><clipPath id="reveal"><rect id="revRect" x="0" y="0" width="0" height="940"/></clipPath></defs>
+      <g id="axes" opacity="0">${grid}<line x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}" stroke="#1F5236" stroke-width="3"/></g>
+      <g clip-path="url(#reveal)">
+        <path d="${line} L${X1},${Y0} L${X0},${Y0} Z" fill="#0F6B3C" opacity="0.55"/>
+        <path d="${base}" stroke="#8FB9A0" stroke-width="4" stroke-dasharray="12 10" fill="none"/>
+        <path d="${line}" stroke="#22E27A" stroke-width="24" opacity="0.22" fill="none" stroke-linejoin="round"/>
+        <path d="${line}" stroke="#22E27A" stroke-width="7" fill="none" stroke-linejoin="round"/>
+      </g>
+      <circle id="head" r="13" fill="#F2F7F3" stroke="#22E27A" stroke-width="6" opacity="0"/>
+      ${Array.from({ length: 12 }, (_, i) => `<circle id="spark${i}" r="6" fill="#22E27A" opacity="0"/>`).join('')}`;
+    const s = document.getElementById('strip');
+    const cols = Array.from({ length: N }, (_, i) => Array.from({ length: 10 }, (_, k) => `<rect id="c${i}_${k}" x="${i * 32.4 + 2}" y="${118 - k * 12}" width="26" height="8" rx="2" fill="#0F6B3C"/>`).join('')).join('');
+    s.innerHTML = `<g id="cells">${cols}</g>
+      <g id="cmp" opacity="0">
+        <text x="0" y="34" font-family="JetBrains Mono" font-size="28" fill="#8FB9A0" letter-spacing="3">BY HAND</text>
+        <text id="lv" x="0" y="74" font-family="JetBrains Mono" font-size="38" font-weight="800" fill="#F2F7F3">30</text>
+        <text x="972" y="34" text-anchor="end" font-family="JetBrains Mono" font-size="28" fill="#8FB9A0" letter-spacing="3">THE FACTORY ADDS</text>
+        <text id="rv" x="972" y="74" text-anchor="end" font-family="JetBrains Mono" font-size="38" font-weight="800" fill="#F2C94C">0</text>
+        <rect x="0" y="92" width="972" height="36" rx="8" fill="#0F6B3C"/>
+        <rect id="barL" x="0" y="92" width="0" height="36" rx="8" fill="#22E27A"/>
+        <rect id="barR" x="97" y="92" width="0" height="36" fill="#F2C94C"/>
+        <text id="pctL" x="14" y="119" font-family="JetBrains Mono" font-size="28" font-weight="800" fill="#050B08">10%</text>
+        <text id="pctR" x="958" y="119" text-anchor="end" font-family="JetBrains Mono" font-size="28" font-weight="800" fill="#050B08">90%</text>
+      </g>`;
+    const t = TICK.map(([w, u]) => `${w}${tri(u)}`).join('<span style="color:#143524;margin:0 22px">|</span>');
+    document.getElementById('tickRow').innerHTML = (t + '<span style="margin:0 22px"></span>').repeat(4);
+    document.getElementById('candles').innerHTML = CANDLES.map((c, i) => `<g id="cd${i}"><line x1="0" x2="0" y1="${38 - c.h / 2 - 8 + c.w}" y2="${38 + c.h / 2 + 8 + c.w}" stroke="${c.up ? '#22E27A' : '#FF5A5A'}" stroke-width="2"/><rect x="-5" y="${38 - c.h / 2 + c.w}" width="10" height="${c.h}" fill="${c.up ? '#22E27A' : '#FF5A5A'}"/></g>`).join('');
+    this.$ = (id) => document.getElementById(id);
+    this.rowW = document.getElementById('tickRow').scrollWidth / 4;
+  },
+  render(t) {
+    const $ = this.$;
+    // headline chunks: 0.0, 0.3, 0.6 (yellow drops slightly offset), 0.9
+    [['h1', 0], ['h2', 0.3], ['h3', 0.6], ['h4', 0.9]].forEach(([id, t0]) => {
+      const k = P(t, t0, 0.18), on = t >= t0;
+      const drop = id === 'h3' ? (1 - E.outBack(k)) * -30 : 0;
+      $(id).style.opacity = on ? 1 : 0;
+      $(id).style.transform = `translateY(${drop}px) scale(${on ? 0.9 + 0.1 * E.outCubic(k) : 0.9})`;
+    });
+    $('dot').style.opacity = Math.floor(t * 2) % 2 ? 0.35 : 1;
+    // axes + sweep 0.4–1.3
+    $('axes').setAttribute('opacity', E.outCubic(P(t, 0.4, 0.4)));
+    const sw = P(t, 0.4, 0.9);
+    $('sweep').style.left = `${sw * 972}px`; $('sweep').style.opacity = sw > 0 && sw < 1 ? 1 : 0;
+    // command line types 0.4–1.3, CTA replaces it at 6.6
+    const nc = Math.floor(CMD.length * P(t, 0.4, 0.9));
+    $('cmdTxt').textContent = CMD.slice(0, nc);
+    $('caret').style.opacity = Math.floor(t * 3) % 2 ? 0 : 1;
+    const ck = P(t, 6.6, 0.3);
+    $('cmd').style.opacity = t < 6.6 ? 1 : 1 - ck;
+    $('cta').style.opacity = t < 6.6 ? 0 : ck;
+    $('cta').style.transform = `translateY(${(1 - E.outCubic(ck)) * 20}px)`;
+    const sh = P(t, 7.2, 0.6);
+    $('shine').style.left = `${-160 + sh * 1150}px`;
+    // main progress 1.3–5.2
+    const p = P(t, 1.3, 3.9), pos = p * N, d = Math.floor(pos), f = pos - d;
+    const val = d >= N ? VAL[N] : L(VAL[d], VAL[d + 1], f);
+    $('dayLbl').textContent = `DAY ${String(Math.min(N, Math.round(pos))).padStart(2, '0')} / ${N}`;
+    $('bigNum').textContent = fmt(t < 1.3 ? 0 : val);
+    $('big').style.fontSize = `${L(72, 128, E.outCubic(p))}px`;
+    const done = t >= 5.2;
+    const flash = P(t, 5.2, 0.12);
+    $('big').style.color = done ? (flash < 1 ? '#FFFFFF' : '#22E27A') : '#F2F7F3';
+    $('revRect').setAttribute('width', t < 1.3 ? 0 : xs(pos) + 4);
+    const hx = xs(pos), hy = ys(val);
+    $('head').setAttribute('cx', hx); $('head').setAttribute('cy', hy); $('head').setAttribute('opacity', t >= 1.3 ? 1 : 0);
+    [100, 200, 300].forEach((v) => $('ax' + v).setAttribute('fill', val >= v ? '#F2C94C' : '#8FB9A0'));
+    const sp = P(t, 5.2, 0.4);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; const dd = 30 + sp * 110; const s = $('spark' + i); s.setAttribute('cx', xs(N) + Math.cos(a) * dd); s.setAttribute('cy', ys(TOTAL) + Math.sin(a) * dd); s.setAttribute('opacity', sp > 0 && sp < 1 ? 1 - sp : 0); }
+    // tally strip: column i lights bottom-up as progress passes day i
+    const collapse = P(t, 5.6, 0.25);
+    for (let i = 0; i < N; i++) for (let k = 0; k < 10; k++) {
+      const lit = pos >= i + (k + 1) / 10;
+      const el = $(`c${i}_${k}`);
+      el.setAttribute('fill', lit ? (k === 0 ? '#F2C94C' : '#22E27A') : '#0F6B3C');
+    }
+    $('cells').setAttribute('opacity', t < 5.6 ? 1 : 1 - collapse);
+    $('cells').setAttribute('transform', `translate(0,${collapse * 40})`);
+    // comparison bar 5.6–6.6: 30 by hand + 270 extra = 300
+    const cb = P(t, 5.6, 0.6);
+    $('cmp').setAttribute('opacity', t < 5.6 ? 0 : Math.min(1, cb * 3));
+    $('barL').setAttribute('width', 97.2 * E.outCubic(P(t, 5.6, 0.3)));
+    $('barR').setAttribute('width', 874.8 * E.outCubic(P(t, 5.8, 0.6)));
+    $('rv').textContent = fmt(270 * E.outCubic(P(t, 5.8, 0.6)));
+    $('pctL').setAttribute('opacity', cb > 0.4 ? 1 : 0); $('pctR').setAttribute('opacity', cb > 0.9 ? 1 : 0);
+    $('note').style.opacity = E.outCubic(P(t, 6.0, 0.3));
+    // ticker + candles drift the whole time
+    const rw = $('tickRow').scrollWidth / 4; $('tickRow').style.transform = `translateX(${-((t * 140) % rw)}px)`;
+    const off = (t * 60) % (140 * 9);
+    for (let i = 0; i < 140; i++) $('cd' + i).setAttribute('transform', `translate(${((i * 9 - off) % 1260 + 1260) % 1260 - 90},0)`);
+  },
+});
+</script>
+</body>
+</html>

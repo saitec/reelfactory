@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/vendor/gsap.min.js"></script>
+<script src="./lib/runtime/scene.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#4FD6D9; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  svg { position:absolute; left:0; top:0; }
+  text { font-family:'Baloo 2'; font-weight:800; }
+  .ono { paint-order:stroke; stroke:#1E2340; stroke-width:12; stroke-linejoin:round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1080" data-height="1920">
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<script>
+const INK = '#1E2340';
+const V = VideoScene, P = V.prog, E = V.ease, L = V.lerp;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const R = V.rng(17);
+const STARS = Array.from({ length: 22 }, () => ({ x: 60 + R() * 960, y: 330 + R() * 620, s: 10 + R() * 14, ph: R() * 6.28, f: 2 + R() * 3 }));
+const FOAM = Array.from({ length: 46 }, (_, i) => ({ x: (i % 23) * 50 + (i > 22 ? 25 : 0) - 20 + R() * 16, y: 1745 + (i > 22 ? 70 : 0) + R() * 30, r: 50 + R() * 26 }));
+const SPECKS = Array.from({ length: 40 }, () => ({ x: R() * 1080, y: 1220 + R() * 480, r: 3 + R() * 4 }));
+const SHARDS = Array.from({ length: 18 }, (_, i) => ({ a: (i / 18) * 6.28 + R() * 0.3, d: 180 + R() * 260, s: 14 + R() * 16, c: ['#F7E048', '#FFFFFF', '#F06BB0', '#41C9B8'][i % 4] }));
+const SHAKE = Array.from({ length: 64 }, () => R() * 2 - 1);
+const shake = (t, amp) => amp * SHAKE[Math.floor(t * 50) % 64];
+
+// villains: x, y, colour, when they get hit
+const BAD = [
+  { x: 850, y: 1215, c: '#F06BB0', hit: 2.35 },
+  { x: 230, y: 1210, c: '#A98BE8', hit: 2.95 },
+  { x: 930, y: 1300, c: '#F7A877', hit: 3.35 },
+  { x: 150, y: 1305, c: '#F7DE45', hit: 3.75 },
+];
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+
+function cube(c) {
+  return `<g>
+    <path d="M0,-70 L70,-35 L0,0 L-70,-35 Z" fill="${shade(c, 1.15)}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-70,-35 L0,0 L0,80 L-70,45 Z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0,0 L70,-35 L70,45 L0,80 Z" fill="${shade(c, 0.85)}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-52,-2 L-30,6 M-14,12 L-34,4" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-48" cy="14" r="6" fill="${INK}"/><circle cx="-20" cy="24" r="6" fill="${INK}"/>
+    <path d="M-56,40 L-48,30 L-40,44 L-32,34 L-24,48 L-16,38" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <text x="34" y="-22" text-anchor="middle" font-size="30" fill="${INK}" transform="rotate(-27 34 -22)">SLOP</text>
+  </g>`;
+}
+
+function star4(s, fill) { return `<path d="M0,${-s} Q${s * 0.18},${-s * 0.18} ${s},0 Q${s * 0.18},${s * 0.18} 0,${s} Q${-s * 0.18},${s * 0.18} ${-s},0 Q${-s * 0.18},${-s * 0.18} 0,${-s} Z" fill="${fill}"/>`; }
+
+function ono(id, word, size, fill) {
+  return `<g id="${id}" opacity="0">
+    <text x="8" y="8" text-anchor="middle" font-size="${size}" fill="${INK}" class="ono">${word}</text>
+    <text x="0" y="0" text-anchor="middle" font-size="${size}" fill="${fill}" class="ono">${word}</text>
+  </g>`;
+}
+
+VideoScene.define({
+  duration: 8, fps: 30, width: 1080, height: 1920,
+  setup() {
+    const rays = Array.from({ length: 24 }, (_, i) => {
+      const a0 = (i / 24) * Math.PI * 2, a1 = ((i + 1) / 24) * Math.PI * 2, r = 1800;
+      return `<path d="M0,0 L${Math.cos(a0) * r},${Math.sin(a0) * r} L${Math.cos(a1) * r},${Math.sin(a1) * r} Z" fill="${i % 2 ? '#5ED9DC' : '#7FE4E5'}"/>`;
+    }).join('');
+    const cloud = (id, w) => `<g id="${id}"><path d="M${-w},30 Q${-w},-10 ${-w * 0.6},-12 Q${-w * 0.45},-60 ${-w * 0.05},-48 Q${w * 0.25},-80 ${w * 0.5},-40 Q${w},-40 ${w},30 Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M${-w * 0.85},26 L${w * 0.85},26" stroke="#D8F6F7" stroke-width="10" stroke-linecap="round"/></g>`;
+    const foam = FOAM.map((f) => `<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="#fff" stroke="#BDEBEF" stroke-width="6"/>`).join('');
+    const specks = SPECKS.map((p) => `<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r * 4}" ry="${p.r * 1.6}" fill="#F79BBE"/>`).join('');
+    const stars = STARS.map((s, i) => `<g id="st${i}" transform="translate(${s.x},${s.y})">${star4(s.s, '#fff')}</g>`).join('');
+    const bads = BAD.map((b, i) => `<g id="b${i}">${cube(b.c)}</g><g id="puff${i}" opacity="0">${[0, 1, 2, 3, 4].map((k) => `<circle cx="${Math.cos(k * 1.26) * 50}" cy="${Math.sin(k * 1.26) * 40}" r="46" fill="#fff" stroke="#BDEBEF" stroke-width="6"/>`).join('')}</g>`).join('');
+    const shards = SHARDS.map((s, i) => `<g id="sh${i}" opacity="0">${star4(s.s, s.c)}</g>`).join('');
+    const speed = Array.from({ length: 12 }, (_, i) => `<line id="sp${i}" x1="0" y1="0" x2="420" y2="0" stroke="#fff" stroke-width="${6 + (i % 3) * 3}" stroke-linecap="round" opacity="0"/>`).join('');
+    document.getElementById('s').innerHTML = `
+      <rect width="1080" height="1920" fill="#4FD6D9"/>
+      <g id="cam">
+        <g id="rays" transform="translate(540,768)">${rays}</g>
+        <circle cx="540" cy="768" r="260" fill="#9BEFF0" opacity="0.55"/>
+        <g id="c1">${cloud('c1i', 120)}</g><g id="c2">${cloud('c2i', 90)}</g><g id="c3">${cloud('c3i', 140)}</g><g id="c4">${cloud('c4i', 80)}</g>
+        ${stars}
+        <path d="M-40,1240 Q540,1130 1120,1240 L1120,1920 L-40,1920 Z" fill="#F27BA5" stroke="${INK}" stroke-width="6"/>
+        ${specks}
+        <g id="backrow">${[110, 260, 820, 970].map((x) => `<g transform="translate(${x},1205)"><rect x="-42" y="-60" width="84" height="80" rx="30" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M-20,-28 q8,6 16,0 M6,-28 q8,6 16,0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`).join('')}</g>
+        <g id="ring"><circle id="ringc" cx="540" cy="980" r="0" fill="none" stroke="#fff" stroke-width="10" opacity="0"/></g>
+        <g id="feed">
+          <g id="feedbody">
+            <path d="M-170,-430 Q-170,-480 -120,-480 L120,-480 Q170,-480 170,-430 L170,-40 Q170,10 120,10 L-120,10 Q-170,10 -170,-40 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M120,-468 Q158,-468 158,-430 L158,-40 Q158,-4 120,-4" fill="none" stroke="#DDF3F7" stroke-width="18"/>
+            <rect x="-48" y="-462" width="96" height="16" rx="8" fill="${INK}"/>
+            <ellipse cx="-104" cy="-180" rx="30" ry="18" fill="#F7A8C4"/><ellipse cx="104" cy="-180" rx="30" ry="18" fill="#F7A8C4"/>
+            <g id="eyesFear"><circle cx="-60" cy="-260" r="44" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="60" cy="-260" r="44" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="-60" cy="-256" r="11" fill="${INK}"/><circle cx="60" cy="-256" r="11" fill="${INK}"/></g>
+            <g id="eyesHappy" opacity="0"><path d="M-96,-250 Q-60,-300 -24,-250 M24,-250 Q60,-300 96,-250" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+            <g id="eyesLook" opacity="0"><circle cx="-60" cy="-260" r="40" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="60" cy="-260" r="40" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="-48" cy="-278" r="16" fill="${INK}"/><circle cx="72" cy="-278" r="16" fill="${INK}"/></g>
+            <path id="mouthFear" d="M-60,-130 Q-40,-160 -20,-130 Q0,-160 20,-130 Q40,-160 60,-130 Q40,-70 0,-70 Q-40,-70 -60,-130 Z" fill="${INK}"/>
+            <path id="mouthHappy" opacity="0" d="M-80,-150 Q0,-150 80,-150 Q70,-60 0,-60 Q-70,-60 -80,-150 Z" fill="${INK}"/>
+            <path id="tongue" opacity="0" d="M-36,-82 Q0,-110 36,-82 Q20,-62 0,-62 Q-20,-62 -36,-82 Z" fill="#F06BB0"/>
+            <g id="sweat"><path d="M-200,-320 q-18,30 0,40 q18,-10 0,-40 Z" fill="#7FE4E5" stroke="${INK}" stroke-width="4"/><path d="M200,-340 q-18,30 0,40 q18,-10 0,-40 Z" fill="#7FE4E5" stroke="${INK}" stroke-width="4"/></g>
+            <g id="armL"><path d="M-168,-200 Q-240,-200 -230,-290" stroke="${INK}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-168,-200 Q-240,-200 -230,-290" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+            <g id="armR"><path d="M168,-200 Q240,-200 230,-290" stroke="${INK}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M168,-200 Q240,-200 230,-290" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+          </g>
+        </g>
+        ${bads}
+        <g id="hero">
+          <g id="cape"><path d="M-40,-260 Q-150,-150 -120,40 Q-60,0 -20,30 Q10,-20 40,-260 Z" fill="#E0234E" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g>
+          <rect x="-46" y="-300" width="92" height="330" rx="40" fill="#2F55D4" stroke="${INK}" stroke-width="7"/>
+          <rect x="-60" y="-380" width="120" height="84" rx="14" fill="#fff" stroke="${INK}" stroke-width="7"/>
+          <path d="M-60,-350 L60,-350" stroke="${INK}" stroke-width="6"/>
+          <g id="clap"><path d="M-62,-390 L62,-410 L64,-380 L-60,-362 Z" fill="#41C9B8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-36,-394 L-24,-366 M0,-400 L10,-372 M32,-404 L42,-376" stroke="${INK}" stroke-width="6"/></g>
+          <rect x="-54" y="-256" width="108" height="34" rx="16" fill="#E0234E" stroke="${INK}" stroke-width="5"/>
+          <circle cx="-22" cy="-239" r="8" fill="#fff"/><circle id="wink" cx="22" cy="-239" r="8" fill="#fff"/>
+          <path d="M-18,-200 Q0,-184 18,-200" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g transform="translate(0,-110)">${star4(30, '#fff')}</g>
+          <g id="heroArm"><path d="M44,-170 Q110,-200 120,-270" stroke="${INK}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M44,-170 Q110,-200 120,-270" stroke="#2F55D4" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+          <g id="glint" opacity="0" transform="translate(-40,-400)">${star4(34, '#F7E048')}</g>
+        </g>
+        ${shards}
+        ${speed}
+      </g>
+      ${FOAM.length ? `<g id="foam">${foam}</g>` : ''}
+      <g id="brand" transform="translate(540,166)">
+        <rect x="-270" y="-38" width="540" height="76" rx="38" fill="${INK}"/>
+        <g transform="translate(-218,0)"><rect x="-18" y="-20" width="36" height="40" rx="8" fill="#fff"/><path d="M-6,-8 L10,0 L-6,8 Z" fill="${INK}"/></g>
+        <text x="20" y="16" text-anchor="middle" font-size="44" fill="#fff" letter-spacing="2">REEL <tspan fill="#4FD6D9">FACTORY</tspan></text>
+      </g>
+      <g id="band" transform="translate(540,268) rotate(-2)">
+        <rect x="-370" y="-40" width="756" height="86" fill="${INK}" transform="translate(6,6)"/>
+        <rect x="-376" y="-46" width="756" height="86" fill="#F9E547" stroke="${INK}" stroke-width="6"/>
+        <text x="2" y="14" text-anchor="middle" font-size="44" fill="${INK}">MEANWHILE, IN YOUR FEED…</text>
+      </g>
+      <g id="o1">${ono('o1i', 'WHOOSH!', 120, '#fff')}</g>
+      <g id="o2">${ono('o2i', 'POW!', 190, '#F7E048')}</g>
+      <g id="o3">${ono('o3i', 'POP!', 96, '#fff')}</g>
+      <g id="o4">${ono('o4i', 'NO SLOP!', 170, '#F7E048')}</g>
+      <g id="o5">${ono('o5i', 'TING!', 120, '#fff')}</g>
+      <g id="box" opacity="0">
+        <rect x="-454" y="-118" width="908" height="250" rx="34" fill="${INK}" transform="translate(12,12)"/>
+        <rect x="-460" y="-124" width="908" height="250" rx="34" fill="#fff" stroke="${INK}" stroke-width="8"/>
+        <text x="-6" y="-18" text-anchor="middle" font-size="92" fill="${INK}">Ship reels,</text>
+        <text x="-6" y="88" text-anchor="middle" font-size="92" fill="${INK}">not <tspan fill="#D61E6A">slop.</tspan></text>
+      </g>
+      <g id="cta" opacity="0">
+        <rect x="-345" y="-52" width="700" height="112" rx="56" fill="${INK}" transform="translate(8,8)"/>
+        <rect x="-350" y="-56" width="700" height="112" rx="56" fill="#C8195E" stroke="${INK}" stroke-width="7"/>
+        <g transform="translate(-262,0)"><rect x="-26" y="-24" width="52" height="50" rx="10" fill="#F7E048" stroke="${INK}" stroke-width="5"/><path d="M-26,-8 L26,-8" stroke="${INK}" stroke-width="5"/><path d="M-12,-32 L-12,-18 M12,-32 L12,-18" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>
+        <text x="34" y="18" text-anchor="middle" font-size="52" fill="#fff">Build your factory</text>
+      </g>`;
+    this.el = (id) => document.getElementById(id);
+  },
+  render(t) {
+    const $ = this.el;
+    const set = (id, attrs) => { const n = $(id); for (const k in attrs) n.setAttribute(k, attrs[k]); };
+    // camera: climax shake 3.7-4.3, push in from 4.3
+    const push = 1 + 0.15 * E.outCubic(P(t, 4.3, 0.7));
+    const sh = t >= 3.7 && t < 4.3 ? shake(t, 12) : 0;
+    set('cam', { transform: `translate(${540 + sh},${1000 + shake(t + 3, t >= 3.7 && t < 4.3 ? 10 : 0)}) scale(${push}) translate(-540,-1000)` });
+    set('rays', { transform: `translate(540,768) rotate(${t * 2})` });
+    [['c1', 190, 470, 14], ['c2', 900, 420, -10], ['c3', 860, 640, 8], ['c4', 160, 700, -12]].forEach(([id, x, y, v]) => set(id, { transform: `translate(${x + v * t},${y})` }));
+    STARS.forEach((s, i) => { const a = 0.35 + 0.65 * Math.max(0, Math.sin(t * s.f + s.ph)); set('st' + i, { transform: `translate(${s.x},${s.y}) scale(${a})`, opacity: a.toFixed(2) }); });
+
+    // feed character
+    const scared = t < 2.7, look = t >= 2.7 && t < 4.3, happy = t >= 4.3;
+    const tremble = t < 1.8 ? Math.sin(t * 50) * 9 : t < 2.7 ? Math.sin(t * 50) * 4 : 0;
+    const jump = t >= 5.0 && t < 5.5 ? -40 * Math.sin(P(t, 5.0, 0.5) * Math.PI) : 0;
+    const bob = happy ? Math.sin(t * 4) * 6 : 0;
+    set('feed', { transform: `translate(${540 + tremble},${1250 + jump + bob}) scale(1.42)` });
+    $('eyesFear').setAttribute('opacity', scared ? 1 : 0);
+    $('eyesLook').setAttribute('opacity', look ? 1 : 0);
+    $('eyesHappy').setAttribute('opacity', happy ? 1 : 0);
+    $('mouthFear').setAttribute('opacity', happy ? 0 : 1);
+    $('mouthHappy').setAttribute('opacity', happy ? 1 : 0);
+    $('tongue').setAttribute('opacity', happy ? 1 : 0);
+    const sw = P(t % 0.6, 0, 0.6);
+    set('sweat', { opacity: t < 2.2 ? 1 - sw : 0, transform: `translate(0,${sw * 30}) scale(${1 + sw * 0.3})` });
+    const raise = happy ? E.outBack(P(t, 5.0, 0.3)) : 0;
+    set('armL', { transform: `rotate(${scared ? 12 : -raise * 35} -168 -200)` });
+    set('armR', { transform: `rotate(${scared ? -12 : raise * 35} 168 -200)` });
+
+    // villains bounce, then shrink + pop into foam
+    BAD.forEach((b, i) => {
+      const k = P(t, b.hit, 0.18);
+      const alive = t < b.hit + 0.18;
+      const hop = Math.abs(Math.sin(t * 6 + i)) * 18;
+      set('b' + i, { transform: `translate(${b.x},${b.y - hop}) scale(${alive ? 1.3 * (1 - 0.7 * E.inOutCubic(k)) : 0.0001}) rotate(${Math.sin(t * 5 + i) * 6})`, opacity: alive ? 1 : 0 });
+      const pk = P(t, b.hit + 0.12, 0.45);
+      set('puff' + i, { transform: `translate(${b.x},${b.y - 10}) scale(${0.4 + 0.8 * E.outCubic(pk)})`, opacity: t > b.hit + 0.12 ? (1 - pk).toFixed(2) : 0 });
+    });
+
+    // hero path: off-screen top-right -> strikes each villain -> lands right
+    const stops = [[1.8, 1300, -200], [2.1, 880, 1050], [2.5, 760, 1080], [2.85, 360, 1060], [3.25, 820, 1120], [3.65, 300, 1120], [3.95, 680, 900], [4.25, 420, 900], [4.6, 830, 1290]];
+    let hx = 1300, hy = -200, hr = 0;
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, x0, y0] = stops[i], [t1, x1, y1] = stops[i + 1];
+      if (t >= t0 && t <= t1) { const k = E.outCubic(P(t, t0, t1 - t0)); hx = L(x0, x1, k); hy = L(y0, y1, k); hr = (x1 - x0) * 0.04 * (1 - k); }
+      if (t > t1) { hx = x1; hy = y1; }
+    }
+    const land = t >= 4.25 && t < 4.6 ? 0 : t >= 4.6 && t < 4.9 ? -24 * Math.sin(P(t, 4.6, 0.3) * Math.PI) : 0;
+    const wave = t >= 5.0 ? Math.sin(t * 6) * 12 : 0;
+    set('hero', { transform: `translate(${hx},${hy + land}) rotate(${Math.max(-25, Math.min(25, hr))}) scale(1.3)`, opacity: t >= 1.8 ? 1 : 0 });
+    set('cape', { transform: `skewX(${Math.sin(t * 9) * 8})` });
+    set('heroArm', { transform: `rotate(${wave} 44 -170)` });
+    set('clap', { transform: `rotate(${t > 4.6 ? -6 * Math.max(0, Math.sin(t * 3)) : -10} -60 -376)` });
+    $('wink').setAttribute('r', t > 7.0 && t < 7.25 ? 2 : 8);
+    const gl = P(t, 6.55, 0.4);
+    set('glint', { opacity: gl > 0 && gl < 1 ? Math.sin(gl * Math.PI) : 0, transform: `translate(-40,-400) scale(${0.4 + gl}) rotate(${gl * 90})` });
+
+    // shockwave ring + shards at POW and climax
+    const ringT = t >= 2.2 && t < 2.6 ? P(t, 2.2, 0.4) : t >= 3.7 && t < 4.2 ? P(t, 3.7, 0.5) : -1;
+    set('ringc', { r: ringT < 0 ? 0 : 50 + ringT * 650, opacity: ringT < 0 ? 0 : (0.7 * (1 - ringT)).toFixed(2) });
+    const shT = t >= 3.7 && t < 4.4 ? P(t, 3.7, 0.7) : t >= 2.2 && t < 2.7 ? P(t, 2.2, 0.5) : -1;
+    SHARDS.forEach((s, i) => {
+      if (shT < 0) { set('sh' + i, { opacity: 0 }); return; }
+      const d = s.d * E.outCubic(shT);
+      set('sh' + i, { opacity: (1 - shT).toFixed(2), transform: `translate(${540 + Math.cos(s.a) * d},${960 + Math.sin(s.a) * d}) rotate(${shT * 180})` });
+    });
+    // speed lines on entry and climax
+    for (let i = 0; i < 12; i++) {
+      const on = (t >= 1.8 && t < 2.25) || (t >= 3.7 && t < 4.3);
+      const k = ((t * 3 + i * 0.37) % 1);
+      set('sp' + i, { opacity: on ? (0.8 * (1 - k)).toFixed(2) : 0, transform: `translate(${1100 - k * 1500 + (i % 4) * 60},${180 + i * 140 - k * 300}) rotate(-30)` });
+    }
+
+    // onomatopoeia: pop over-size then settle, live <= 0.6 s
+    const pop = (id, t0, x, y, rot, life = 0.6) => {
+      const k = P(t, t0, life);
+      const vis = t >= t0 && t < t0 + life;
+      const sc = k < 0.25 ? E.outBack(k / 0.25) * 1.2 : 1.2 - 0.2 * Math.min(1, (k - 0.25) / 0.2);
+      set(id, { transform: `translate(${x},${y - (k > 0.7 ? (k - 0.7) * 200 : 0)}) rotate(${rot}) scale(${vis ? sc : 0.0001})` });
+      $(id + 'i').setAttribute('opacity', vis ? (k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1) : 0);
+    };
+    pop('o1', 1.8, 300, 760, -10, 0.55);
+    pop('o2', 2.2, 560, 880, -8, 0.6);
+    const pIdx = BAD.findIndex((b) => t >= b.hit && t < b.hit + 0.4);
+    if (pIdx > 0) pop('o3', BAD[pIdx].hit, BAD[pIdx].x, BAD[pIdx].y - 140, -12, 0.4); else pop('o3', -9, 0, 0, 0, 0.4);
+    pop('o4', 3.7, 540, 820, -9, 0.9);
+    pop('o5', 5.0, 540, 600, -6, 0.6);
+
+    // top labels: band disappears at 4.3, brand shakes at climax
+    set('brand', { transform: `translate(${540 + sh * 0.6},166) rotate(${t >= 3.7 && t < 4.3 ? shake(t + 1, 2) : 0})` });
+    const bandOut = E.inOutCubic(P(t, 4.3, 0.35));
+    set('band', { transform: `translate(${540 + bandOut * 1200},268) rotate(${-2 + (t >= 3.7 && t < 4.3 ? shake(t + 2, 3) : 0)})` });
+
+    // closing line slides in from right, CTA pops
+    const bx = P(t, 5.5, 0.3);
+    set('box', { opacity: t >= 5.5 ? 1 : 0, transform: `translate(${540 + (1 - E.outBack(bx)) * 900},1330) rotate(-2)` });
+    const ck = P(t, 6.0, 0.3);
+    set('cta', { opacity: t >= 6.0 ? (0.4 + 0.6 * ck).toFixed(2) : 0, transform: `translate(540,1528) scale(${0.9 + 0.1 * E.outBack(ck)})` });
+  },
+});
+</script>
+</body>
+</html>

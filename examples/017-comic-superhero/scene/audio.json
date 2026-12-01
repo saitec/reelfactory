@@ -1,0 +1,18 @@
+{
+  "music": { "style": "epic", "gain": -9 },
+  "sfx": [
+    { "t": 0.2, "name": "heartbeat", "gain": -12 },
+    { "t": 1.8, "name": "whoosh", "gain": -5 },
+    { "t": 2.2, "name": "punch", "gain": -4 },
+    { "t": 2.35, "name": "pop", "gain": -8 },
+    { "t": 2.95, "name": "pop", "gain": -8, "seed": 2 },
+    { "t": 3.35, "name": "pop", "gain": -8, "seed": 3 },
+    { "t": 3.7, "name": "impact", "gain": -5 },
+    { "t": 3.75, "name": "sparkle", "gain": -9 },
+    { "t": 5.0, "name": "ding", "gain": -6 },
+    { "t": 5.5, "name": "swoosh", "gain": -8 },
+    { "t": 6.0, "name": "pop", "gain": -7, "seed": 4 },
+    { "t": 6.6, "name": "sparkle", "gain": -11, "seed": 2 }
+  ],
+  "voice": null
+}

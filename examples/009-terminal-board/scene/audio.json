@@ -1,0 +1,18 @@
+{
+  "music": { "style": "upbeat", "gain": -9 },
+  "sfx": [
+    { "t": 0.0, "name": "pop", "gain": -9 },
+    { "t": 0.3, "name": "typing", "gain": -12 },
+    { "t": 0.6, "name": "thud", "gain": -9 },
+    { "t": 0.9, "name": "typing", "gain": -12, "seed": 2 },
+    { "t": 1.4, "name": "tick", "gain": -14 },
+    { "t": 2.4, "name": "tick", "gain": -13, "seed": 2 },
+    { "t": 3.4, "name": "tick", "gain": -12, "seed": 3 },
+    { "t": 3.7, "name": "riser", "gain": -10 },
+    { "t": 5.2, "name": "ding", "gain": -5 },
+    { "t": 5.6, "name": "whoosh", "gain": -9 },
+    { "t": 6.6, "name": "click", "gain": -8 },
+    { "t": 7.2, "name": "sparkle", "gain": -12 }
+  ],
+  "voice": null
+}

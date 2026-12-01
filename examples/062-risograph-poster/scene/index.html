@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="stylesheet" href="./lib/fonts/fonts.css" />
+<script src="./lib/vendor/gsap.min.js"></script>
+<script src="./lib/runtime/scene.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#F2EDE0; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  svg { position:absolute; left:0; top:0; }
+  .ink { mix-blend-mode:multiply; }
+  text { font-family:'Montserrat'; font-weight:900; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1080" data-height="1920">
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<script>
+const P = VideoScene.prog, E = VideoScene.ease, L = VideoScene.lerp;
+const O = '#E8603A', B = '#2A7AA8', Y = '#F2E030', PAPER = '#F2EDE0';
+const rnd = VideoScene.rng(62);
+const LOSS = Array.from({ length: 260 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 1.5 + rnd() * 3.5 }));
+const SPOTS = Array.from({ length: 70 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 1 + rnd() * 2.2, c: [O, B][Math.floor(rnd() * 2)] }));
+const JIT = Array.from({ length: 64 }, () => [rnd() * 2 - 1, rnd() * 2 - 1]);
+const FRAMES = Array.from({ length: 9 }, (_, i) => ({ t0: 3.0 + i * 0.3, dx: 120 + rnd() * 220, dy: -260 - rnd() * 260, rot: -30 + rnd() * 60 }));
+const REC = { x: 540, y: 600, r: 300 };
+const BPM = 120, beat = 60 / BPM;
+
+function pat(id, color, angle, r, cell = 9) {
+  return `<pattern id="${id}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse" patternTransform="rotate(${angle})"><circle cx="${cell / 2}" cy="${cell / 2}" r="${r}" fill="${color}"/></pattern>`;
+}
+VideoScene.define({
+  duration: 8, fps: 30, width: 1080, height: 1920,
+  setup() {
+    const defs = `<defs>
+      ${pat('o', O, 15, 5.6)}${pat('ol', O, 15, 2.8)}
+      ${pat('b', B, 75, 5.6)}${pat('bl', B, 75, 2.8)}
+      ${pat('y', Y, 0, 5.6)}${pat('yl', Y, 0, 3)}
+      <clipPath id="recClip"><circle cx="0" cy="0" r="${REC.r}"/></clipPath>
+    </defs>`;
+    const grooves = Array.from({ length: 14 }, (_, i) => `<circle r="${110 + i * 13}" fill="none" stroke="${O}" stroke-width="2" opacity="0.7"/>`).join('');
+    const starPath = (r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'}${Math.cos(a) * rr},${Math.sin(a) * rr}`; }).join(' ') + 'Z';
+    const speaker = (x) => `<g transform="translate(${x},120)"><circle r="120" fill="url(#o)"/><circle r="84" fill="url(#y)"/><circle r="50" fill="url(#b)"/><circle r="18" fill="url(#y)"/></g>`;
+    const film = (i) => `<g id="fr${i}" opacity="0"><rect x="-46" y="-34" width="92" height="68" rx="6" fill="url(#y)"/><rect x="-30" y="-20" width="60" height="40" fill="url(#bl)"/>${[-36, -12, 12, 36].map((x) => `<rect x="${x - 4}" y="-30" width="8" height="7" fill="${B}"/><rect x="${x - 4}" y="23" width="8" height="7" fill="${B}"/>`).join('')}</g>`;
+    document.getElementById('s').innerHTML = `${defs}
+      <rect width="1080" height="1920" fill="${PAPER}"/>
+      <g id="world">
+        <!-- yellow plate -->
+        <g class="ink" id="Ylayer">
+          <g id="spkY">${speaker(150)}${speaker(930)}</g>
+          <g id="ttY"><rect x="54" y="300" width="972" height="660" rx="40" fill="url(#ol)"/><circle cx="${REC.x}" cy="${REC.y}" r="${REC.r + 34}" fill="url(#y)"/></g>
+          <g id="sleeveY"><circle cx="540" cy="1500" r="300" fill="url(#y)"/></g>
+        </g>
+        <g class="ink" id="Olayer">
+          <g id="ttO"><rect x="54" y="300" width="972" height="660" rx="40" fill="url(#o)"/><circle cx="930" cy="880" r="34" fill="url(#y)"/></g>
+          <g id="sleeveO"><rect x="43" y="1110" width="994" height="800" rx="24" fill="url(#o)"/></g>
+          <g id="recO"><circle r="${REC.r}" fill="url(#o)"/>${grooves}<circle r="96" fill="url(#o)"/><circle r="70" fill="url(#y)"/></g>
+          <g id="armO"><circle cx="880" cy="350" r="30" fill="url(#o)"/></g>
+        </g>
+        <g class="ink" id="Blayer">
+          <g id="recB"><circle r="${REC.r}" fill="url(#b)"/><circle r="96" fill="url(#bl)"/><circle r="56" fill="url(#b)"/><path d="${starPath(42)}" fill="${Y}"/></g>
+          <g id="armB"><path id="armPath" d="M880,350 L860,700 L760,760" stroke="${Y}" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect id="needle" x="730" y="735" width="70" height="44" rx="8" fill="${O}"/></g>
+          <g id="hand"><rect x="-70" y="40" width="140" height="900" fill="url(#bl)"/>${[0, 1, 2, 3, 4, 5, 6].map((k) => `<rect x="-70" y="${80 + k * 120}" width="140" height="40" fill="url(#b)"/>`).join('')}<ellipse cx="0" cy="0" rx="92" ry="70" fill="url(#o)"/><ellipse cx="0" cy="0" rx="92" ry="70" fill="url(#yl)"/><rect x="-80" y="-74" width="34" height="40" rx="14" fill="${PAPER}"/><rect x="-34" y="-84" width="34" height="40" rx="14" fill="${PAPER}"/><rect x="12" y="-80" width="34" height="40" rx="14" fill="${PAPER}"/></g>
+          <g id="sleeveB"><text x="540" y="1560" text-anchor="middle" font-size="230" fill="${B}">CF</text><rect x="43" y="1110" width="994" height="26" fill="url(#bl)"/></g>
+        </g>
+        ${Array.from({ length: 9 }, (_, i) => film(i)).join('')}
+        <g id="shine"><path d="M${REC.x - 210},${REC.y - 120} L${REC.x - 150},${REC.y - 200} L${REC.x + 40},${REC.y + 60} L${REC.x - 20},${REC.y + 140} Z" fill="${PAPER}" opacity="0.38"/></g>
+      </g>
+      <g id="txt">
+        <g id="d1"><text id="d1o" x="544" y="1288" text-anchor="middle" font-size="104" fill="${O}" class="ink"></text><text id="d1b" x="540" y="1284" text-anchor="middle" font-size="104" fill="${B}" class="ink"></text></g>
+        <g id="d2"><rect id="d2bar" x="119" y="1390" width="0" height="170" fill="url(#y)" class="ink" transform="rotate(-2 540 1475)"/><text id="d2t" x="540" y="1515" text-anchor="middle" font-size="112" fill="${B}" class="ink" transform="rotate(-2 540 1475)">PART TWO.</text></g>
+        <g id="pill"><rect x="-270" y="-56" width="540" height="112" rx="56" fill="url(#b)" class="ink"/><text x="0" y="22" text-anchor="middle" font-size="60" fill="${PAPER}">5aitec.com</text></g>
+      </g>
+      <g id="loss">${LOSS.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${PAPER}"/>`).join('')}</g>
+      <g id="spots">${SPOTS.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.c}" opacity="0.6"/>`).join('')}</g>`;
+    this.$ = (id) => document.getElementById(id);
+  },
+  render(t) {
+    const $ = this.$;
+    const j = JIT[Math.floor(t * 8) % 64];
+    // misregistration: blue up-left, orange down-right, jitter 1px every 1/8 s
+    $('Blayer').setAttribute('transform', `translate(${-5 + j[0]},${-4 + j[1]})`);
+    $('Olayer').setAttribute('transform', `translate(${4 - j[1]},${5 + j[0]})`);
+    $('Ylayer').setAttribute('transform', `translate(${j[0] * 0.8},${-j[1] * 0.8})`);
+    $('loss').setAttribute('transform', `translate(${(Math.floor(t * 8) * 37) % 23},${(Math.floor(t * 8) * 53) % 31})`);
+    // record path: in sleeve -> lifted -> onto platter
+    const k1 = E.outCubic(P(t, 0, 0.5)), k2 = E.inOutCubic(P(t, 0.5, 0.6));
+    let rx = 540, ry = L(1420, 1180, k1); ry = L(ry, REC.y, k2);
+    const onPlatter = t >= 1.1;
+    const spin = onPlatter ? (t - 1.1) * 0.55 * 360 : 0;
+    ['recO', 'recB'].forEach((id) => $(id).setAttribute('transform', `translate(${rx},${ry}) rotate(${spin})`));
+    $('shine').setAttribute('opacity', onPlatter ? 1 : 0);
+    // hand holds record edge, leaves 1.5-2.0
+    const hOut = E.inOutCubic(P(t, 1.5, 0.5));
+    $('hand').setAttribute('transform', `translate(${rx + 250 + hOut * 500},${ry + 170 - hOut * 300}) rotate(${-18 + hOut * 20})`);
+    // sleeve exits bottom 2.0-2.5 (pan)
+    const pan = E.inOutCubic(P(t, 2.0, 0.5));
+    ['sleeveY', 'sleeveO', 'sleeveB'].forEach((id) => $(id).setAttribute('transform', `translate(0,${pan * 900})`));
+    // tonearm swings in 2.5-3.0
+    const arm = E.outCubic(P(t, 2.5, 0.5));
+    $('armB').setAttribute('transform', `rotate(${L(-26, 0, arm)} 880 350)`);
+    // zoom in 2.5-2.9, out 4.5-5.0
+    const zk = E.outCubic(P(t, 2.5, 0.4)) - E.inOutCubic(P(t, 4.5, 0.5));
+    const z = 1 + 1.5 * zk;
+    $('world').setAttribute('transform', `translate(${REC.x},${L(REC.y, 960, zk)}) scale(${z}) translate(${-REC.x},${-REC.y})`);
+    // speakers pump on the beat in the end frame
+    const pump = t >= 6.5 ? 1 + 0.03 * Math.max(0, Math.cos((t % beat) / beat * Math.PI * 2)) : 1;
+    $('spkY').setAttribute('transform', `translate(540,120) scale(${pump}) translate(-540,-120)`);
+    // film frames fly out of the needle, one every 0.3 s from 3.0, then keep looping in the end frame
+    FRAMES.forEach((f, i) => {
+      let t0 = f.t0; if (t > 5.2) t0 = 5.2 + ((i * 0.31) % 2.8);
+      const kk = P(t, t0, 1.0);
+      const live = t >= t0 && t < t0 + 1.0;
+      const x = 770 + f.dx * kk, y = 740 + f.dy * kk;
+      $('fr' + i).setAttribute('opacity', live ? (kk < 0.15 ? kk / 0.15 : 1 - (kk - 0.15) / 0.85) : 0);
+      $('fr' + i).setAttribute('transform', `translate(${x},${y}) rotate(${f.rot * kk}) scale(${0.6 + 0.6 * E.outBack(Math.min(1, kk * 4))})`);
+    });
+    // line 1 types 4.5-5.5, one character per 1/12 s, colour shift bounces
+    const D1 = 'Ship no slop.';
+    const n = Math.floor(D1.length * P(t, 4.6, 0.9));
+    $('d1o').textContent = D1.slice(0, n); $('d1b').textContent = D1.slice(0, n);
+    const bump = n > 0 && n < D1.length ? 2 : 0;
+    $('d1o').setAttribute('transform', `translate(${bump},${bump})`);
+    // yellow block wipes 5.5-5.7, then date stamps
+    $('d2bar').setAttribute('width', 842 * E.outCubic(P(t, 5.5, 0.2)));
+    const st = P(t, 5.7, 0.15);
+    $('d2t').setAttribute('opacity', t >= 5.7 ? 1 : 0);
+    $('d2t').setAttribute('transform', `rotate(-2 540 1475) translate(540,1475) scale(${t >= 5.7 ? 1.25 - 0.25 * st : 1}) translate(-540,-1475)`);
+    const pk = P(t, 6.0, 0.15);
+    $('pill').setAttribute('opacity', t >= 6.0 ? 1 : 0);
+    $('pill').setAttribute('transform', `translate(540,1700) scale(${0.8 + 0.2 * E.outBack(pk)})`);
+  },
+});
+</script>
+</body>
+</html>

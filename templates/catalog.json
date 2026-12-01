@@ -1,0 +1,1972 @@
+[
+ {
+  "id": "001",
+  "name": "Hypothetical black hole",
+  "blurb": "The cosmic shader for the \"what if\" question.",
+  "category": "faceless",
+  "genre": "cosmology · \"what if\"",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "002",
+  "name": "Sunbeams under the ocean",
+  "blurb": "The blue water, the sunlight coming through, the big creatures swimming slowly emitting a fine sound wave.",
+  "category": "faceless",
+  "genre": "tell stories about nature/ocean",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "003",
+  "name": "Bold-outline flat cartoon, hours drifting",
+  "blurb": "Dark border vectoring: a room, a leap hour clock, light flowing from night to day.",
+  "category": "faceless",
+  "genre": "the situation comedy/life meme",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "004",
+  "name": "Mystery case file on a stormy night",
+  "blurb": "A rainy, stormy night, dark objects in the waves, typewriters, clues, red markings.",
+  "category": "faceless",
+  "genre": "mystery · unsolved case",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "005",
+  "name": "Cosmic scale zoom",
+  "blurb": "The camera's backwards all the way from the hill to the galaxy.",
+  "category": "faceless",
+  "genre": "common science · cosmic scale",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "006",
+  "name": "Parchment map, chibi face-off",
+  "blurb": "Ancient leather map, red wax mark down, two chibi characters toys and marching path.",
+  "category": "faceless",
+  "genre": "ancient history · warfare",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "007",
+  "name": "Text message story",
+  "blurb": "Tell your family's story through the chat screen, as news comes in.",
+  "category": "faceless",
+  "genre": "family messages/emotions",
+  "technique": [
+   "dom",
+   "svg"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "008",
+  "name": "Kawaii pastel under a magnifier",
+  "blurb": "The Kawaii pastel painting with thick brown borders, the animal in the middle of the room, the magnifying glass inside.",
+  "category": "faceless",
+  "genre": "children's science",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "009",
+  "name": "Green terminal compound interest board",
+  "blurb": "Black-green background control: large countdown, self-drawn curve, final comparison bar.",
+  "category": "faceless",
+  "genre": "personal finance",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "010",
+  "name": "8-bit CRT pixel platformer",
+  "blurb": "The pixel platformers sunset scene in the CRT frame, HUD pointing, title dropped by letter.",
+  "category": "faceless",
+  "genre": "game/list countdown",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "011",
+  "name": "Paper cut-out explainer",
+  "blurb": "Paper, tape, paper cutters, all of them giving a psychological message.",
+  "category": "faceless",
+  "genre": "explaining psychological/self-development",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "012",
+  "name": "Ink-wash quote",
+  "blurb": "Pencil drawing of mountains and travelers, illustrating a sentence.",
+  "category": "faceless",
+  "genre": "inspired · philosophical quotes",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "014",
+  "name": "Low-poly 3D night city drone",
+  "blurb": "The camera flies over the 3D low-poly city at night, lowering the orange pins, the orange path itself.",
+  "category": "ads",
+  "genre": "real estate advertising",
+  "technique": [
+   "three",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "015",
+  "name": "3D diorama construction timelapse",
+  "blurb": "Isometric land on a sea of clouds, needing to build in stages, day after night.",
+  "category": "ads",
+  "genre": "advertising of construction contractors",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "016",
+  "name": "Glossy colour-shifting 3D toys",
+  "blurb": "The soft 3D product falls on the round platform, changes three colors pulling against the background, and the price drops.",
+  "category": "ads",
+  "genre": "e-commerce · retail",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "017",
+  "name": "Comic book superhero",
+  "blurb": "The service ads tell a story like a battle, the wording is loud and clear.",
+  "category": "ads",
+  "genre": "medical · dental",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "018",
+  "name": "Liquid pink marble with gold veins",
+  "blurb": "The liquid marble base is pink-yellow, the tendons rolling, the water dripping, the serif writing thin.",
+  "category": "ads",
+  "genre": "spa · cosmetic",
+  "technique": [
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "019",
+  "name": "Brick-wall gym neon",
+  "blurb": "Neon sea on a dark brick wall, the painter with neon patterns repeating, the LED jump counter.",
+  "category": "ads",
+  "genre": "gym/gym",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "020",
+  "name": "Top-down wooden table, latte art",
+  "blurb": "The angle looks straight down at the wooden table: milk foam is painted into shape in the cup, the accompanying dish slips in.",
+  "category": "ads",
+  "genre": "food · coffee shop, bakery",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "021",
+  "name": "Seed sown into a house",
+  "blurb": "Warm, flat images: seedlings sprouting, trees growing into houses.",
+  "category": "ads",
+  "genre": "financing · home loan",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "022",
+  "name": "Midnight VHS tape",
+  "blurb": "The image distortion, the channel bias, the white subtitles.",
+  "category": "faceless",
+  "genre": "analog horror",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "023",
+  "name": "Storytelling clay vase",
+  "blurb": "3D ceramic balls rotating under the light, body paintings moving.",
+  "category": "faceless",
+  "genre": "mythology/history of the ancients",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "024",
+  "name": "Torchlit cave wall",
+  "blurb": "The rock-cutting, the turquoise painting in the fireplace, the roller coaster.",
+  "category": "faceless",
+  "genre": "history · prehistory",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "025",
+  "name": "Folk woodblock print",
+  "blurb": "The waves of foam rolling, the folk tales told in a flat color scheme.",
+  "category": "faceless",
+  "genre": "folklore · mythology of East Asia",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "026",
+  "name": "Felt bedtime story",
+  "blurb": "The world of fabrics is sewing, slow pacing, warm lighting.",
+  "category": "faceless",
+  "genre": "children's stories · before bed",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "027",
+  "name": "3D mechanical teardown",
+  "blurb": "The metal object separates each layer under the studio light, with a footnote label.",
+  "category": "faceless",
+  "genre": "technical/scientific explanation",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": true
+ },
+ {
+  "id": "028",
+  "name": "Medieval manuscript",
+  "blurb": "The pages of the old book have gold lettering, a lively contour.",
+  "category": "faceless",
+  "genre": "interesting history",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "029",
+  "name": "Silent horror film",
+  "blurb": "Black and white, crooked stairs, shadows that separate from the wall.",
+  "category": "faceless",
+  "genre": "short horror stories",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "030",
+  "name": "3D kinetic sand cutting",
+  "blurb": "The knife cuts the sand blocks into layers of color.",
+  "category": "faceless",
+  "genre": "oddly satisfying video",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "031",
+  "name": "Flipping ceramic tiles",
+  "blurb": "The blue brick walls flip each column to change the view.",
+  "category": "faceless",
+  "genre": "language and culture",
+  "technique": [
+   "three",
+   "canvas2d",
+   "svg"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "032",
+  "name": "Perforated paper shadow puppets",
+  "blurb": "The paper ball stage cuts a hole behind the curtain, with the black ball audience sitting below.",
+  "category": "faceless",
+  "genre": "the proverb of the child",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "033",
+  "name": "Vintage travel poster",
+  "blurb": "The sun is shining, the snow mountains, the trains are coming through the clouds.",
+  "category": "faceless",
+  "genre": "travel",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "034",
+  "name": "3D clay meme",
+  "blurb": "The clay character is present, the meme beat short and the ending flipped.",
+  "category": "faceless",
+  "genre": "the meme",
+  "technique": [
+   "three",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "035",
+  "name": "3D tiny cafe on a rainy night",
+  "blurb": "The front of the little shop with its yellow lights in the middle of a rainy night, the street is wet and shiny, the pusher slows down at the counter.",
+  "category": "faceless",
+  "genre": "tell me about your life",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "036",
+  "name": "Busy 3D night street",
+  "blurb": "3D street lights, small lighted pubs, people around the corner, planes flying and zooming in.",
+  "category": "faceless",
+  "genre": "tell me about your life",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "037",
+  "name": "Ten materials, one layout",
+  "blurb": "The same scene repeatedly through ten materials: oil paint, LEDs, dither, oscillating signatures, plastic particles.",
+  "category": "multi-style",
+  "genre": "show style/design",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "038",
+  "name": "Eight materials, one jump",
+  "blurb": "Same motion, re-paint through eight materials with a shader.",
+  "category": "multi-style",
+  "genre": "the style show · AI shapeshifting",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "039",
+  "name": "Action trailer parody",
+  "blurb": "Small business ads are like movie trailers: fire, slow, big.",
+  "category": "ads",
+  "genre": "advertising local services (dry cleaners)",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": true
+ },
+ {
+  "id": "040",
+  "name": "Three-colour linocut",
+  "blurb": "Black and red linocut, cream, boxing figures to the beat of music, stamped slabs, poster beams.",
+  "category": "ads",
+  "genre": "gym/sports ads",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "041",
+  "name": "Tilt-shift miniature model",
+  "blurb": "3D corner street like a toy model, tilt-shift floors on the bottom, pumps into ovens.",
+  "category": "ads",
+  "genre": "the restaurant ad",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "042",
+  "name": "Myth-busting Bauhaus poster",
+  "blurb": "A huge number of crushed, correct sentences.",
+  "category": "ads",
+  "genre": "the mortgage broker bought the house",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "043",
+  "name": "Ironbow thermal camera HUD",
+  "blurb": "Purple-red-gold thermogram with HUD measurement, body cooling as the index drops.",
+  "category": "ads",
+  "genre": "nha khoa",
+  "technique": [
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "044",
+  "name": "3D paper-cut pop-up book",
+  "blurb": "Pop-up books on a wooden table: old pages folded down, new scenes of paper pop up.",
+  "category": "ads",
+  "genre": "remodelling of the kitchen/furniture",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "045",
+  "name": "Black-and-white screentone manga page",
+  "blurb": "Black and white, black and white, dashed manga panel, big-screen writing, red ribbon at the end.",
+  "category": "ads",
+  "genre": "climbing/sports room",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "046",
+  "name": "Watercolour sketch",
+  "blurb": "The ink is self-painted, the watercolor stains are gradually coming in.",
+  "category": "ads",
+  "genre": "high-end real estate",
+  "technique": [
+   "svg",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "047",
+  "name": "Self-folding origami under a desk lamp",
+  "blurb": "The sheets of paper fold themselves into 3D origami models on a warm wooden table, flying paper plates.",
+  "category": "ads",
+  "genre": "real estate agent",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "048",
+  "name": "Photocopied cut-and-paste zine",
+  "blurb": "Black and white zine pages with red orange dots: newspaper clippings, sticker cutting pulls, duct tape.",
+  "category": "ads",
+  "genre": "streetwear · fashion retail",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "049",
+  "name": "Floating isometric voxel island",
+  "blurb": "The isometrically-looking cubic island explodes into hundreds of blocks and then reassembles itself.",
+  "category": "ads",
+  "genre": "design of gardens/landscapes",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "050",
+  "name": "3D twisted balloons",
+  "blurb": "The flying balloon character in the pastel room, funny and cute.",
+  "category": "ads",
+  "genre": "the mortgage broker bought the house",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "051",
+  "name": "Gold Art Deco poster",
+  "blurb": "The Art Deco frame is symmetrical black and gold, the yellow spots transform into a sunbeam.",
+  "category": "ads",
+  "genre": "I'm not going to make you look good",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "052",
+  "name": "Old-film rubber-hose cartoon",
+  "blurb": "Black and white sepia cartoon from the 1930s: hand-pumped character, film grain, closed iris.",
+  "category": "ads",
+  "genre": "housing insurance",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "053",
+  "name": "Sparkling anime food",
+  "blurb": "The food scene is glitzy, shiny, a little hot and then back to the nightclub.",
+  "category": "ads",
+  "genre": "restaurant · dining room",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "054",
+  "name": "Antique botanical engraving",
+  "blurb": "Ancient plant paintings on blotting paper: self-painted ink, watercolor, Latin names slanted.",
+  "category": "ads",
+  "genre": "spa · skin care",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "055",
+  "name": "Fuzzy 3D candy world",
+  "blurb": "The 3D world of pink pastel: the hairy subject enters the machine, comes out white.",
+  "category": "ads",
+  "genre": "home-based pet bathing service",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "056",
+  "name": "90s pixel computer screen",
+  "blurb": "Desktop from the 90s pixel art: file open pointer, settings dialog box, hard pop up window.",
+  "category": "ads",
+  "genre": "online shop · handmade products",
+  "technique": [
+   "dom",
+   "canvas2d",
+   "svg"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "057",
+  "name": "Kids' crayon drawing",
+  "blurb": "Children's crayons of shaky wax, tiles crossing paper, scenes rolling from room to space.",
+  "category": "ads",
+  "genre": "children's dentistry · services for children",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "webgl-shader"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "058",
+  "name": "3D glass object slicing",
+  "blurb": "Glass cutting knife on dark wooden table, caustics in the wood.",
+  "category": "faceless",
+  "genre": "ASMR cutting glass fruit",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "059",
+  "name": "Windswept anime backdrop",
+  "blurb": "Hand-drawn anime backgrounds: windy grass hills, giant clouds, camera following object flying towards the sun.",
+  "category": "faceless",
+  "genre": "anime/inspired stories",
+  "technique": [
+   "canvas2d",
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "060",
+  "name": "3D bedroom with shifting light",
+  "blurb": "Children's 3D room at night: a small light source that shines through the darkness, changing the room from warm dark to soft blue.",
+  "category": "faceless",
+  "genre": "bedtime stories for children",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": true
+ },
+ {
+  "id": "061",
+  "name": "Y2K glossy sky-blue glass",
+  "blurb": "Blue sky, grass hills, glass bubbles and a Y2K-like glowing chrome ring in the trailer.",
+  "category": "ads",
+  "genre": "beverage/carbonated water",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom",
+   "webgl-shader"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "062",
+  "name": "Three-colour risograph poster",
+  "blurb": "Poster in risograph orange-gold skewed mold, halftone dot, charcoal disc rotated to the beat.",
+  "category": "ads",
+  "genre": "charcoal record store · music event",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "063",
+  "name": "60s colour horror movie poster",
+  "blurb": "The '60s comedy-horror scene, flat drawing, film grain, purple to blue globe.",
+  "category": "faceless",
+  "genre": "it's a comedy horror/Halloween",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "064",
+  "name": "Flat circus poster with sunburst stripes",
+  "blurb": "Flat vector circus stage, red-striped foam cream sparkling, animals jumping through the ring of fire.",
+  "category": "ads",
+  "genre": "entertainment district · birthday party",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "065",
+  "name": "Stop-motion knitted panels",
+  "blurb": "The whole frame is V-necked wool, wool hills, hook carpet, stop-motion vibrating wool.",
+  "category": "ads",
+  "genre": "wool/crafts shop",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "066",
+  "name": "Frosted glass melting into warm light",
+  "blurb": "The feathery ice grew behind the night-blue glass, and then a hole opened up into a warm yellow lighted bar.",
+  "category": "ads",
+  "genre": "cold coffee/hot drink",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "067",
+  "name": "Wobbly translucent 3D jelly",
+  "blurb": "The crystal and the transparent 3D plastic bear vibrated on the pink mirror floor.",
+  "category": "ads",
+  "genre": "candy shop · grocery store",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "068",
+  "name": "3D plastic toy mascot assembling the dish",
+  "blurb": "3D animals glow like plastic toys, throwing dishes up in the pink sky, flying materials to assemble.",
+  "category": "ads",
+  "genre": "the \"Italian brainrot\" pizza commercial",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "069",
+  "name": "Nacre desert with serif subtitles",
+  "blurb": "3D desert with pastel soap, glowing objects floating in the sky, serif subtitles that show every phrase.",
+  "category": "faceless",
+  "genre": "short fiction (micro-fiction)",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "070",
+  "name": "Low-poly tilt-shift city model",
+  "blurb": "Low-poly 3D neighborhoods candy like models, strip midlines, cars running around the perimeter.",
+  "category": "ads",
+  "genre": "promoting tourism in the city",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "071",
+  "name": "Opera stage with gold velvet curtains",
+  "blurb": "The stage frame is gold, the red velvet curtains are exposed, and the emblem appears in a ring of bright lights.",
+  "category": "ads",
+  "genre": "the teaser for the bar/restaurant event",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "072",
+  "name": "3D clay macro with blurred foreground",
+  "blurb": "3D clay figures with fingerprints, stop-motion 12 frames per second, macro grass previews.",
+  "category": "ads",
+  "genre": "office/gift shop advertising",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": true
+ },
+ {
+  "id": "073",
+  "name": "Macro beads racking focus",
+  "blurb": "The macro-scene is scaly as a purple-blue grain, very thin depth, a focused circular painting.",
+  "category": "faceless",
+  "genre": "nature · interesting facts (macro)",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "074",
+  "name": "Copper Art Deco hallway",
+  "blurb": "The symmetrical 3D corridor of red stone, copper and chrome, the camera flies through to the light arch.",
+  "category": "ads",
+  "genre": "advertising cocktail bar/bar",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "075",
+  "name": "70s TV ad with flower spirograph",
+  "blurb": "Sunny side table viewed from above, flower painted gears, old TV film covering the corner, warm nuts.",
+  "category": "ads",
+  "genre": "advertising of creative tool/toy stores",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "076",
+  "name": "Pencil sketch sliding to the real dish",
+  "blurb": "The pencil draws the food on the paper, the slide shows the real thing in its proper place.",
+  "category": "ads",
+  "genre": "advertising the restaurant (ramen)",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "077",
+  "name": "Boiling ballpoint scribbles",
+  "blurb": "The vibrating pencil patterns on the ivory paper, the glue-lined pencils, one room at a time.",
+  "category": "faceless",
+  "genre": "the comedy of life",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "078",
+  "name": "Indigo dye spreading colour",
+  "blurb": "The rough cloth is lifted from the fleece, and the yellow becomes a white, glossy color.",
+  "category": "ads",
+  "genre": "advertising home decor · handmade textiles",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "079",
+  "name": "3D lacquered puppet stage with mirror faces",
+  "blurb": "The red-roofed night lantern, the polished 3D puppet in reflection on the lake.",
+  "category": "ads",
+  "genre": "promotion of tourism/traditional culture",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "080",
+  "name": "Moving minhwa folk scroll",
+  "blurb": "Ivory blue silk rolls, dried palm-lined animals moving through the paper, red seal locks.",
+  "category": "ads",
+  "genre": "restaurant advertising (Korean BBQ) · opening",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "081",
+  "name": "3D kintsugi pottery mending itself in gold",
+  "blurb": "The 3D pottery flies back together into a bowl in the sunshine, liquid gold flowing along the crack.",
+  "category": "ads",
+  "genre": "class in pottery/craft",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "082",
+  "name": "Self-drawing Madhubani folk painting",
+  "blurb": "The two flat borders of the people draw themselves on hand-painted paper, symmetrical around the central axis.",
+  "category": "ads",
+  "genre": "candy shop · wedding gift",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "083",
+  "name": "Ebru marbling pulled with a needle",
+  "blurb": "Looking down from the water tray, spotted color, needles that twisted into flowers, printed paper that painted.",
+  "category": "ads",
+  "genre": "coffee/drink shop",
+  "technique": [
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "084",
+  "name": "Torchlit Egyptian mural",
+  "blurb": "The walls of the plastered columns crack under the torch, paper cutters working their way down the floor.",
+  "category": "ads",
+  "genre": "bakery · food",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "085",
+  "name": "Loom weaving stitch by stitch",
+  "blurb": "The cloth was woven in layers, the strips of dyed linen were joined together into sheets and then became a cloth over the felt.",
+  "category": "ads",
+  "genre": "the fashion show",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "086",
+  "name": "Bold-outline vector art under the moon",
+  "blurb": "The flat vector with thick black borders, the wooden creature changes from pale to bright by the moonlit window.",
+  "category": "faceless",
+  "genre": "children's stories · bedtime stories",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": true
+ },
+ {
+  "id": "087",
+  "name": "Hand-painted fileteado sign",
+  "blurb": "Hand painted black markings, yellow self-growing leaf bands, letter ribbons and product logos.",
+  "category": "ads",
+  "genre": "bakery · restaurant",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "088",
+  "name": "Diagonal crayon Futurist poster",
+  "blurb": "The waxy flat is hybrid, with repeating shadows, bar-shaped letters and crossed sunlight.",
+  "category": "ads",
+  "genre": "the espresso shop",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "089",
+  "name": "Impressionist living brushstrokes",
+  "blurb": "The riverfront terrace is painted with impressive, continuous vibrations of palm trees, purple shadows, sparkling water.",
+  "category": "ads",
+  "genre": "riverfront cafe · relaxing space",
+  "technique": [
+   "canvas2d",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "090",
+  "name": "Rainbow neon chicha poster",
+  "blurb": "Black background poster with a light-colored rainbow stripe hitting the brick wall, jumping to a beat and glitch.",
+  "category": "ads",
+  "genre": "music club/event night",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "091",
+  "name": "Tattoo flash sheet popping stickers",
+  "blurb": "Classic tattoo paper under the lamp post, each one popping out into a white border sticker and returning.",
+  "category": "ads",
+  "genre": "tattoo shop · style service",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "092",
+  "name": "Brush-edged cyanotype print",
+  "blurb": "The picture is a Prussian blue monochrome print on water-colored paper, the palm fronds are scratched, the whales in the sunshine, the writing looks like a photo wash.",
+  "category": "faceless",
+  "genre": "the natural/scientific truth",
+  "technique": [
+   "canvas2d",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "093",
+  "name": "3D stop-motion plastic bricks",
+  "blurb": "The 3D shiny plastic tiles fly into the macro stop-motion joints, text matched with round knobs, multi-colored bokeh.",
+  "category": "ads",
+  "genre": "toy shop · children's event",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "094",
+  "name": "PS1 low-poly 3D gameplay",
+  "blurb": "The low-poly 3D game frame features a score HUD, block box characters, and an item unlock screen on the neon platform.",
+  "category": "ads",
+  "genre": "retail sale of sports/skateboarding equipment",
+  "technique": [
+   "three",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "095",
+  "name": "Halftone pulp magazine cover",
+  "blurb": "The cover of the old horror magazine printed a half-toned dot, a cartoon monster, a red stamp knocked down.",
+  "category": "ads",
+  "genre": "insect control services · family services",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "096",
+  "name": "3D macro molten metal",
+  "blurb": "Warm 3D scene: molten metal shining into the mold, white foil, mirror finish rotating on a black background.",
+  "category": "ads",
+  "genre": "jewelry · jewellery shop",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "097",
+  "name": "Anime cel showdown at sunset",
+  "blurb": "2D animation cel anime style confrontation: thrust into the camera, speed beam, shock wave, sunset.",
+  "category": "ads",
+  "genre": "martial arts · sports class",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "098",
+  "name": "Red velvet card table, antique print",
+  "blurb": "Three old chalk cards printed on red velvet background next to the candle, a magnified center leaf, an ice cream card.",
+  "category": "faceless",
+  "genre": "the daily tarot",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "099",
+  "name": "Glowing 3D circuit board macro",
+  "blurb": "The 3D scene board, the burst beam and the orange light stream spread along the circuit, the capper and turned on the screen.",
+  "category": "ads",
+  "genre": "telephone repair · technical service",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "100",
+  "name": "LiDAR point cloud scan",
+  "blurb": "Clouds pointed upwards: lines of scanning slid through, the coating dissolved into rays, revealing the building in a yellowish-blue dot.",
+  "category": "faceless",
+  "genre": "the history · archaeology · science",
+  "technique": [
+   "three",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": true
+ },
+ {
+  "id": "101",
+  "name": "Lithograph Art Nouveau poster",
+  "blurb": "The Art Nouveau button is in relief: the figure in the arch has a floral aura, the leaves fold and then pick.",
+  "category": "ads",
+  "genre": "flower shop/gift shop",
+  "technique": [
+   "svg",
+   "dom",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "102",
+  "name": "Melting psychedelic poster",
+  "blurb": "The '60s flash of hallucination: the warped lettering, the whole melted frame swirling into the heart of the paisley.",
+  "category": "ads",
+  "genre": "drinks · smoothies",
+  "technique": [
+   "svg",
+   "webgl-shader",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "103",
+  "name": "Long-exposure light trails",
+  "blurb": "The dark room, the dim shadows, the LEDs on my feet, the neon lights that lit up and wrote themselves into bright letters.",
+  "category": "ads",
+  "genre": "dance class · evening gym",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "104",
+  "name": "Typed-character metro map",
+  "blurb": "Flat train line diagram: the car symbol draws colored lines through the gas, combined into a giant character.",
+  "category": "ads",
+  "genre": "delivery · in-town logistics",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "105",
+  "name": "3D anamorphic LED billboard on a street corner",
+  "blurb": "Anamorphic 3D LED sea embraces the corner of the rain nightclub: product and mascot like pop out of the screen.",
+  "category": "ads",
+  "genre": "ice cream · snack food · F&B",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "106",
+  "name": "Vector-field string art",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "explanation · music · motion data",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "107",
+  "name": "Hang Trong weather print",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "news · season tips · forecast",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "108",
+  "name": "Unboxed postage stamps",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "unboxing · price lock · comparison shopping",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "109",
+  "name": "Manga chart",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "financials · up and down figures · breaking news",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "110",
+  "name": "Clay water puppets",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "the answer is no",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "111",
+  "name": "Like-count kaleidoscope",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "social networking · milestone · big numbers",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "112",
+  "name": "Glitch lacquer painting",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "explanation · value · manual",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "113",
+  "name": "Relay rubber stamps",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "process · checklist · progress",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "114",
+  "name": "Bamboo zoetrope scanning a code",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "the process/manual/education",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "115",
+  "name": "Sonar pin screen",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "discover · puzzle · figure out the numbers",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "116",
+  "name": "Do-paper heartbeat",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "general health · rhythm of life · personal finances",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "117",
+  "name": "Bamboo kite vertical aerodynamic comic",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "children's science · school tips · travel",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "118",
+  "name": "Spreadsheet aquarium",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "personal finance · comparison of statistics",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "119",
+  "name": "Clay-board text messages",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "workplace communication · behavioural tips · personal finance",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "120",
+  "name": "School grid notebook coming alive",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "the school/money/education tip",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "121",
+  "name": "Enamel forecast",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "forecast · event calendar · personal finances",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "122",
+  "name": "Patched jean jacket",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "recycling · fashion · personal finance · highway",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "123",
+  "name": "Mooncake mould lettering",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "holiday season · gifts · short messages · personal finances",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "124",
+  "name": "Ink-stick scoreboard",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "comparative sports · personal finance",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "125",
+  "name": "Liquid Bat Trang blue ceramics",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "craft · culture · soft message · personal finance",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "126",
+  "name": "Bronze drum bullet rain",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "I'm trying to count down",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "127",
+  "name": "Dong Ho print with a health bar",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "saving/challenge tips by task",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "128",
+  "name": "Stock-ticker poetry board",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "financial quotes",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "129",
+  "name": "Spinning shadow lantern",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "it's a story of spending time",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "130",
+  "name": "Rear-projection chase",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "delivery · travel · exchange fast",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "131",
+  "name": "Gold emoji mosaic",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "social network psychology · habits",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "132",
+  "name": "3D sidewalk chalk",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "explanatory video · growth data",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "133",
+  "name": "Assembly-line motion smear",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "speed · process · performance",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "134",
+  "name": "3D rice-dough figurines",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "quick trick · work",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "135",
+  "name": "Magnetic ink maze",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "explore · select route · security",
+  "technique": [
+   "webgl-shader",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 5,
+  "narration": false
+ },
+ {
+  "id": "136",
+  "name": "Breaking-news sticker bomb",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "quick news · tips · money in the ordinary",
+  "technique": [
+   "dom",
+   "svg"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "137",
+  "name": "Paper doll dress-up",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "lifestyle · smart shopping · list of choices",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": false
+ },
+ {
+  "id": "138",
+  "name": "Spectrum speech bubbles",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "short questions · quotes · podcasts · explanations",
+  "technique": [
+   "canvas2d",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "139",
+  "name": "Molecular bubble wrap",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "chain effect · achievement · fun science",
+  "technique": [
+   "three",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "140",
+  "name": "Saigon hand-painted signage",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "- It's a business",
+  "technique": [
+   "svg",
+   "canvas2d"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "141",
+  "name": "Layered stained glass",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "explain the \"inside\" · construction · separation of costs",
+  "technique": [
+   "webgl-shader",
+   "svg",
+   "dom"
+  ],
+  "difficulty": 4,
+  "narration": false
+ },
+ {
+  "id": "142",
+  "name": "Pixel cross-stitch",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "saving tips · slow accumulation · small habits",
+  "technique": [
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "143",
+  "name": "Four-panel seismograph",
+  "blurb": "",
+  "category": "multi-style",
+  "genre": "short comedy · chain of causation · four steps",
+  "technique": [
+   "svg",
+   "canvas2d",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ },
+ {
+  "id": "144",
+  "name": "Data lanterns",
+  "blurb": "",
+  "category": "viet-nam",
+  "genre": "growth/saving/comparison by pattern",
+  "technique": [
+   "three",
+   "dom"
+  ],
+  "difficulty": 3,
+  "narration": false
+ }
+]

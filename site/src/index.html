@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReelFactory: vertical video 9:16 built with code, in the style pattern</title>
+ReelFactory converts text content into a video at 9:16 in the vertical. Choose a style, the AI writes HTML/SVG/WebGL and renders MP4. Connect to Claude, ChatGPT through MCP. I'm about to open the MIT source code
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReelFactory">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:title" content="ReelFactory: vertical video with code">
+<meta property="og:description" content="Add content, select a style pattern AI writes scenes ReelFactory render MP4 1080 x 1920 Claude connects ChatGPT through MCP">
+<meta property="og:image" content="{{SITE_URL}}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{SITE_URL}}/og.jpg">
+<link rel="preload" href="fonts/be-vietnam-pro-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReelFactory","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","url":"{{SITE_URL}}/","description":"Build a video at 9-16 with code in the style: AI writes HTML/SVG/WebGL scenes, renders MP4.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Lumtek"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#mau">Forget it, go to the sample library</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#" aria-label="ReelFactory, back to the front page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="2" width="18" height="28" rx="4" class="logo-frame"/><path d="M13 11v10l8-5z" class="logo-play"/></svg>
+      <span>ReelFactory</span>
+    </a>
+    <nav class="nav" aria-label="Main article">
+      <a href="#moi">New</a>
+      <a href="#mau">Patterns</a>
+      <a href="#cach">How it works</a>
+      <a href="#agent">AI agent</a>
+      <a href="#cai">Installation</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm gh" href="{{GITHUB}}" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Open source from MIT</p>
+        <h1>The vertical video,<br><em>it's built in code.</em></h1>
+        <p class="lead">It's a way to upload content, choose a style, write HTML, SVG, WebGL AI scenes, and render ReelFactory to MP4 at 9:16.</p>
+        <p class="lead-sub">You can do it yourself, or let Claude, ChatGPT help you through MCP.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#mau">Xem {{COUNT}} sample video</a>
+          <a class="btn btn-ghost" href="#agent">Connect with AI agents</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Khung</dt><dd>1080×1920</dd></div>
+          <div><dt>The speed</dt><dd>30 fps</dd></div>
+          <div><dt>An eight second video</dt><dd>~30 s render</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-media">
+        <div class="phone">
+          <video id="hero-video" muted loop playsinline autoplay preload="auto" poster="media/{{HERO_ID}}.webp?v={{HERO_V}}" width="720" height="1280" aria-label="This is a sample video">
+            <source src="media/{{HERO_ID}}.mp4?v={{HERO_V}}" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>The pattern{HERO_ID}} · {{HERO_NAME}It's completely coded, no filming, no AI to create images.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MỚI CẬP NHẬT -->
+  <section class="sec sec-alt sec-new" id="moi" aria-labelledby="moi-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Recently updated</p>
+        <h2 id="moi-h">Edit the video on the timeline.<br>Make a sample from your favorite video.</h2>
+        <p class="sec-lead">The year changes in the November 2026 edition.</p>
+      </div>
+      <ul class="news" aria-label="New features">
+        <li class="new">
+          <a class="new-media" href="new/studio.webp" target="_blank" rel="noopener"><img src="new/studio.webp" width="720" height="900" loading="lazy" decoding="async" alt="Video editing studio: preview frame, edit subtitle box and timeline of the tracks Video, Subtitle, Zoom, Graphics, Music"></a>
+          <h3>Capcut studio style</h3>
+          <p>Timeline with multiple tracks. Drag the subtitle to change time, preview immediately and then exit. Reel has a button <b>Further editing in the Studio</b>.</p>
+        </li>
+        <li class="new">
+          <a class="new-media" href="new/make-a-style.webp" target="_blank" rel="noopener"><img src="new/make-a-style.webp" width="720" height="900" loading="lazy" decoding="async" alt="Create a model from video: original videos and test builds in the same style"></a>
+          <h3>Create a model from video</h3>
+          <p>Upload a video you like to edit, AI watch, write style guides, try editing and save <b>Mine</b>.</p>
+        </li>
+        <li class="new">
+          <a class="new-media" href="new/style-packs.webp" target="_blank" rel="noopener"><img src="new/style-packs.webp" width="720" height="900" loading="lazy" decoding="async" alt="The .reelpack template import dialog box with author, license, check code and lock mode warning"></a>
+          <h3>The sample package .reelpack</h3>
+          <p>Import, export, send samples to others. Package preview and installation. Community models run in secure lock mode.</p>
+        </li>
+        <li class="new">
+          <a class="new-media" href="new/voices.webp" target="_blank" rel="noopener"><img src="new/voices.webp" width="720" height="900" loading="lazy" decoding="async" alt="My voice list with the Add Voice button, try again, change name, delete"></a>
+          <h3>My voice</h3>
+          <p>Record or upload a voice, name it, select as many voices as are available.</p>
+        </li>
+        <li class="new">
+          <a class="new-media" href="new/how-to-use.webp" target="_blank" rel="noopener"><img src="new/how-to-use.webp" width="720" height="900" loading="lazy" decoding="async" alt="14 ways to set up for self-rotating clip and switch buttons Vietnam, UK"></a>
+          <h3>14 ways to build</h3>
+          <p>Self-directed clips have 14 editing options, from product reviews to podcast clips.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THƯ VIỆN -->
+  <section class="sec" id="mau" aria-labelledby="mau-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Sample libraries</p>
+        <h2 id="mau-h">Each pattern is a style.<br>The content is yours.</h2>
+        <p class="sec-lead">{{COUNT}The following video was created by ReelFactory themselves from a short script.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtering patterns">
+        <div class="chips" data-filter="group">
+          <button type="button" class="chip" aria-pressed="true" data-value="all">All of it <span>{{COUNT}}</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-value="faceless">Tell the story of Faceless <span>{{COUNT_FACELESS}}</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-value="ads">Industry advertising <span>{{COUNT_ADS}}</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-value="viet-nam">Vietnamese <span>{{COUNT_VN}}</span></button>
+        </div>
+        <div class="chips" data-filter="tech">
+          <button type="button" class="chip chip-sm" aria-pressed="true" data-value="all">All the techniques</button>
+          <button type="button" class="chip chip-sm" aria-pressed="false" data-value="2d">2D <span>{{COUNT_2D}}</span></button>
+          <button type="button" class="chip chip-sm" aria-pressed="false" data-value="3d">3D <span>{{COUNT_3D}}</span></button>
+          <button type="button" class="chip chip-sm" aria-pressed="false" data-value="shader">Shader <span>{{COUNT_SHADER}}</span></button>
+        </div>
+      </div>
+
+      <ul class="grid" id="grid">
+{{GALLERY}}
+      </ul>
+      <p class="empty" id="empty" hidden>No samples match this filter yet. <button type="button" class="link" id="reset">Remove the filter</button></p>
+      <p class="note">The library grew as the experimental construction progressed.</p>
+    </div>
+  </section>
+
+  <!-- CÁCH HOẠT ĐỘNG -->
+  <section class="sec sec-alt" id="cach" aria-labelledby="cach-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="cach-h">From a passage<br>to an MP4 file.</h2>
+      </div>
+
+      <figure class="flow" aria-labelledby="flow-cap">
+        <svg class="flow-h" viewBox="0 0 1120 200" role="img" aria-label="Content, sample selection, AI scripting, MP4 rendering, and drive directory">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="f-arrowhead"/></marker></defs>
+          <g class="f-line"><path d="M196 90H244" marker-end="url(#arr)"/><path d="M420 90H468" marker-end="url(#arr)"/><path d="M644 90H692" marker-end="url(#arr)"/><path d="M868 90H916" marker-end="url(#arr)"/></g>
+          <!-- 1 content -->
+          <g transform="translate(20 20)"><rect class="f-box" width="176" height="140" rx="18"/>
+            <g class="f-ico" transform="translate(68 22)"><path d="M4 0h28l10 10v34a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/><path d="M10 18h22M10 26h22M10 34h14"/></g>
+            <text class="f-t" x="88" y="100" text-anchor="middle">Content</text><text class="f-s" x="88" y="122" text-anchor="middle">the script, the numbers</text></g>
+          <!-- 2 template -->
+          <g transform="translate(244 20)"><rect class="f-box" width="176" height="140" rx="18"/>
+            <g class="f-ico" transform="translate(62 20)"><rect x="0" y="0" width="14" height="24" rx="3"/><rect x="19" y="0" width="14" height="24" rx="3" class="f-accent"/><rect x="38" y="0" width="14" height="24" rx="3"/><rect x="0" y="28" width="14" height="24" rx="3"/><rect x="19" y="28" width="14" height="24" rx="3"/><rect x="38" y="28" width="14" height="24" rx="3"/></g>
+            <text class="f-t" x="88" y="100" text-anchor="middle">Select a pattern</text><text class="f-s" x="88" y="122" text-anchor="middle">style, rhythm</text></g>
+          <!-- 3 AI -->
+          <g transform="translate(468 20)"><rect class="f-box f-box-hot" width="176" height="140" rx="18"/>
+            <g class="f-ico f-ico-hot" transform="translate(58 26)"><path d="M16 0 2 20l14 20M44 0l14 20-14 20M36 -2 24 42"/></g>
+            <text class="f-t f-t-hot" x="88" y="100" text-anchor="middle">Who wrote the script?</text><text class="f-s f-s-hot" x="88" y="122" text-anchor="middle">HTML · SVG · WebGL</text></g>
+          <!-- 4 render -->
+          <g transform="translate(692 20)"><rect class="f-box" width="176" height="140" rx="18"/>
+            <g class="f-ico" transform="translate(70 18)"><rect x="0" y="0" width="36" height="56" rx="6"/><path d="M14 20v16l12-8z" class="f-fill"/></g>
+            <text class="f-t" x="88" y="100" text-anchor="middle">Render MP4</text><text class="f-s" x="88" y="122" text-anchor="middle">1080×1920, 30 fps</text></g>
+          <!-- 5 drive -->
+          <g transform="translate(916 20)"><rect class="f-box" width="176" height="140" rx="18"/>
+            <g class="f-ico" transform="translate(64 26)"><path d="M0 6a4 4 0 0 1 4-4h14l6 7h20a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/></g>
+            <text class="f-t" x="88" y="100" text-anchor="middle">Drive directory</text><text class="f-s" x="88" y="122" text-anchor="middle">I'll write it myself when I'm done</text></g>
+          <path class="f-loop" d="M520 160c0 26 72 26 72 0" marker-end="url(#arr)"/>
+          <text class="f-s" x="556" y="194" text-anchor="middle">16 frames, see for yourself</text>
+        </svg>
+        <svg class="flow-v" viewBox="0 0 320 620" role="img" aria-label="Content, sample selection, AI scripting, MP4 rendering, and drive directory">
+          <g class="f-line"><path d="M160 92V122" marker-end="url(#arr)"/><path d="M160 214V244" marker-end="url(#arr)"/><path d="M160 336V366" marker-end="url(#arr)"/><path d="M160 458V488" marker-end="url(#arr)"/></g>
+          <g transform="translate(20 4)"><rect class="f-box" width="280" height="88" rx="16"/><g class="f-ico" transform="translate(24 20) scale(.85)"><path d="M4 0h28l10 10v34a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/><path d="M10 18h22M10 26h22M10 34h14"/></g><text class="f-t" x="84" y="42">Content</text><text class="f-s" x="84" y="64">the script, the numbers</text></g>
+          <g transform="translate(20 126)"><rect class="f-box" width="280" height="88" rx="16"/><g class="f-ico" transform="translate(22 20) scale(.85)"><rect width="14" height="24" rx="3"/><rect x="19" width="14" height="24" rx="3" class="f-accent"/><rect x="38" width="14" height="24" rx="3"/><rect y="28" width="14" height="24" rx="3"/><rect x="19" y="28" width="14" height="24" rx="3"/><rect x="38" y="28" width="14" height="24" rx="3"/></g><text class="f-t" x="84" y="42">Select a pattern</text><text class="f-s" x="84" y="64">style, rhythm</text></g>
+          <g transform="translate(20 248)"><rect class="f-box f-box-hot" width="280" height="88" rx="16"/><g class="f-ico f-ico-hot" transform="translate(20 24) scale(.8)"><path d="M16 0 2 20l14 20M44 0l14 20-14 20M36 -2 24 42"/></g><text class="f-t f-t-hot" x="84" y="42">Who wrote the script?</text><text class="f-s f-s-hot" x="84" y="64">HTML · SVG · WebGL</text></g>
+          <g transform="translate(20 370)"><rect class="f-box" width="280" height="88" rx="16"/><g class="f-ico" transform="translate(30 18) scale(.9)"><rect width="36" height="56" rx="6"/><path d="M14 20v16l12-8z" class="f-fill"/></g><text class="f-t" x="84" y="42">Render MP4</text><text class="f-s" x="84" y="64">1080×1920, 30 fps</text></g>
+          <g transform="translate(20 492)"><rect class="f-box" width="280" height="88" rx="16"/><g class="f-ico" transform="translate(22 26) scale(.85)"><path d="M0 6a4 4 0 0 1 4-4h14l6 7h20a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/></g><text class="f-t" x="84" y="42">Drive directory</text><text class="f-s" x="84" y="64">I'll write it myself when I'm done</text></g>
+          <text class="f-s" x="160" y="612" text-anchor="middle">The AI looks at 16 frames and corrects itself before rendering</text>
+        </svg>
+        <figcaption id="flow-cap" class="sr">Flow diagrams: content, sample selection, AI writing scenes, MP4 rendering, copy to the Drive.</figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Submitting content</h3><p>A short script, a few numbers.</p></li>
+        <li><span class="step-n">2</span><h3>Select a pattern</h3><p>A pattern is a style guide: layout, rhythm, color, lettering. It's not a hard mold.</p></li>
+        <li><span class="step-n">3</span><h3>Who wrote the script?</h3><p>A new HTML page, using SVG, Canvas, Three.js or a shader.</p></li>
+        <li><span class="step-n">4</span><h3>Render and deliver</h3><p>Take one frame at a time, output MP4 to H.264 <code>OUTPUT_DIR</code> if you're in the Drive folder, the file goes there.</p></li>
+      </ol>
+
+      <ul class="points">
+        <li><strong>I'm sure of it.</strong> No random numbers, no network calls, the render is exactly as it was.</li>
+        <li><strong>I can fix it.</strong> Change a number, render it and you're done.</li>
+        <li><strong>Run on your machine.</strong> The server is only open at 127.0.0.1.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AGENT -->
+  <section class="sec" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Connect with AI agents</p>
+        <h2 id="agent-h">Let your agent<br>I made a video of myself.</h2>
+        <p class="sec-lead">One core, three doors: MCP, CLI, REST. Agent looks for patterns, creates jobs, writes scenes or lets apps self-generate, and then takes MP4.</p>
+      </div>
+
+      <div class="tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="How to connect">
+          <button role="tab" id="t-cd" aria-controls="p-cd" aria-selected="true">Claude Desktop</button>
+          <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Claude Code</button>
+          <button role="tab" id="t-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1">Codex</button>
+          <button role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">CLI</button>
+          <button role="tab" id="t-api" aria-controls="p-api" aria-selected="false" tabindex="-1">REST</button>
+        </div>
+
+        <div role="tabpanel" id="p-cd" aria-labelledby="t-cd" class="panel">
+          <p>More in <code>claude_desktop_config.json</code>, restart the Claude Desktop:</p>
+<pre><code>{
+  "mcpServers": {
+    "reelfactory": {
+      "command": "node",
+      "args": ["/paths/guides/reelfactory/mcp/server.mjs"] This is the first time I've ever seen this
+    }
+  }
+}</code></pre>
+        </div>
+        <div role="tabpanel" id="p-cc" aria-labelledby="t-cc" class="panel" hidden>
+          <p>One order:</p>
+<pre><code>claude mcp add reelfactory -- node/path/lead/reelfactory/mcp/server.mjs is the name of the server</code></pre>
+        </div>
+        <div role="tabpanel" id="p-cx" aria-labelledby="t-cx" class="panel" hidden>
+          <p>More in <code>~/.codex/config.toml</code>:</p>
+<pre><code>[mcp_servers.reelfactory]
+command = "node"
+I'm going to use this as a guide</code></pre>
+        </div>
+        <div role="tabpanel" id="p-cli" aria-labelledby="t-cli" class="panel" hidden>
+          <p>For the person and agent running shell commands:</p>
+<pre><code>node cli.mjs templates # which template is ready
+node cli.mjs make --template 007 --content noi-dung.txt --mode auto
+node cli.mjs make --template 007 --content noi-dung.txt # manual: agent writes the scene itself
+node cli.mjs render &lt;jobId&gt;                 # preview.jpg + out.mp4
+node cli.mjs make --template 017 --content nd.txt --at 2026-11-28T07:00 # time
+node cli.mjs list</code></pre>
+        </div>
+        <div role="tabpanel" id="p-api" aria-labelledby="t-api" class="panel" hidden>
+          <p>Turn it on <code>npm start</code>Fire in the hole <code>http://127.0.0.1:4400</code>:</p>
+<pre><code>curl -X POST http://127.0.0.1:4400/api/jobs \
+  -H "Content-Type: application/json" \
+  -d '{"templateId":"007","content":"...","durationS":8,"mode":"auto"}'
+
+curl http://127.0.0.1:4400/api/jobs/&lt;jobId&gt;      # status, link to mp4
+GET  /api/templates   ·   POST /api/jobs/&lt;jobId&gt;/render</code></pre>
+        </div>
+      </div>
+
+      <div class="agent-grid">
+        <div class="ask">
+          <p class="ask-label">For example, a sentence you say to Claude or ChatGPT</p>
+          <blockquote>"Use ReelFactory to find a sample of the message-style story <i>My mom first texted me asking how much I spent this month</i>Rendered, send me the file"</blockquote>
+          <p class="ask-foot">The agent will call <code>list_templates</code> → <code>create_video</code> → <code>get_job</code>.</p>
+        </div>
+        <div class="tools">
+          <p class="ask-label">Eight MCP tools</p>
+          <dl>
+            <div><dt><code>list_templates</code></dt><dd>Search patterns by group, keyword</dd></div>
+            <div><dt><code>get_template</code></dt><dd>Read the template's style guide</dd></div>
+            <div><dt><code>create_video</code></dt><dd>Creating jobs: <code>auto</code> or <code>agent</code>I'll see you later</dd></div>
+            <div><dt><code>submit_scene</code></dt><dd>The agent submits the HTML scene itself</dd></div>
+            <div><dt><code>preview_job</code></dt><dd>Returns the 16 frame grid image for self-monitoring</dd></div>
+            <div><dt><code>render_job</code></dt><dd>Render MP4, copy to target</dd></div>
+            <div><dt><code>get_job</code></dt><dd>Status, errors, and file paths</dd></div>
+            <div><dt><code>list_jobs</code></dt><dd>Nearest jobs</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÀI ĐẶT -->
+  <section class="sec sec-alt" id="cai" aria-labelledby="cai-h">
+    <div class="wrap install">
+      <div class="sec-head">
+        <p class="eyebrow">Quickly installed</p>
+        <h2 id="cai-h">Three commands to run.</h2>
+        <p class="sec-lead">It needs Node 22 or higher, ffmpeg and Google Chrome.</p>
+      </div>
+      <div>
+<pre class="pre-lg"><code>git clone {{GITHUB}}
+cd reelfactory
+npm install
+# open up http://127.0.0.1:4400</code></pre>
+        <ul class="env">
+          <li><code>ANTHROPIC_API_KEY</code> trong <code>.env</code>There's no Claude Code or letting the agent write it.</li>
+          <li><code>OUTPUT_DIR</code>: the MP4 receiver folder, for example, the Google Drive folder on your computer.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-primary" href="{{GITHUB}}" rel="noopener">View the source code on GitHub</a>
+          <a class="btn btn-ghost" href="#mau">Look at the patterns</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>ReelFactory</strong> / © 2026 Lumtek · Licensed by MIT</p>
+    <p class="foot-sub">Font Be Vietnam Pro (<a href="fonts/OFL-be-vietnam-pro.txt">OFL</a>It's updated{BUILD_DATE}}.</p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-in">
+    <div class="sheet-media"><video id="sheet-video" muted loop playsinline controls preload="none" width="720" height="1280"></video></div>
+    <div class="sheet-body">
+      <p class="card-id" id="sheet-id"></p>
+      <h3 id="sheet-title"></h3>
+      <p class="sheet-tags" id="sheet-tags"></p>
+      <p class="ask-label">Content included</p>
+      <blockquote id="sheet-script"></blockquote>
+      <p class="sheet-note">It's just the words, and the rest of it is AI-made.</p>
+    </div>
+    <button class="sheet-close" type="button" id="sheet-close" aria-label="Shut it down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>
