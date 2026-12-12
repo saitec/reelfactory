@@ -13,6 +13,13 @@ Hiten Shah added the part most people skip, in [this post](https://x.com/hnshah/
 AI video needs evals. A factory should get better with every edit, and that only happens if
 you set a bar. For story, for pacing, for brand. Without one you just get more average stuff, faster.
 
+Kyle Salazar filled in the input side, in [Hybrid Won't Matter](https://x.com/eattheethos/status/2126686801016553749).
+A prompt is a script, and a script was never the whole film. On a set, every department owns
+one piece. Wardrobe, light, camera, the actor's read. Then it all meets on the day. A prompt asks
+one model to solve all of it in one paragraph, and that's where the weird stuff comes from.
+His fix is to show, not tell. A phone clip for the camera move. Photos for the face. A sketch
+for the room. The model becomes a factory that processes references.
+
 That's the whole design of ReelFactory now.
 
 ## What it means in the repo
@@ -33,6 +40,11 @@ for a person or an agent to score. See `skills/edit-evals`.
 time the same note shows up, `node cli.mjs note <style> --promote` writes it into that style's
 recipe. §11 for a don't, §12 for a self-check. The next reel starts with it fixed. That's the
 "gets better with use" part, and it's the part that compounds.
+
+**References, one per department.** A card doesn't carry one long paragraph of vibes. It carries
+a reference per job: the story (the script), the look (stills or the brand kit), the move (a
+phone clip), the voice (a sample read) and the pace (a reel you love). Each reference owns one
+decision, so no single prompt has to hold everything. See the card in `skills/factory-loop`.
 
 **A person sits in the middle.** Face, voice, story and taste come from someone real. The factory
 amplifies whatever you put in. Put nothing in and you get nothing out, just more of it. The gates

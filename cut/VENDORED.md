@@ -3,6 +3,7 @@
 `cut/boring-tools/` is a copy of **boring-tools** by Brooke Lacey.
 
 - Source: https://github.com/brookejlacey/boring-tools
+- Our fork: https://github.com/saitec/boring-tools (tracks upstream; pull from it when updating)
 - Commit: `a881de22c9bd6ac20b97bd07646f94fcdf661aa4` (2026-11-22, "check-sync: judge picture on the exact crop, pixel for pixel")
 - License: MIT, © 2026 Brooke Lacey. The full text sits in `cut/boring-tools/LICENSE` and stays with the code.
 
@@ -27,7 +28,7 @@ the tools on its allowlist. The CLI (`node cli.mjs cut …`) and the MCP server 
 ## Updating
 
 ```bash
-git clone https://github.com/brookejlacey/boring-tools /tmp/bt
+git clone https://github.com/saitec/boring-tools /tmp/bt   # sync the fork with upstream first
 rm -rf cut/boring-tools && mkdir cut/boring-tools
 (cd /tmp/bt && git archive HEAD) | tar -x -C cut/boring-tools && rm -rf cut/boring-tools/.github
 # re-apply the caption-burn patch above, bump the commit in this file

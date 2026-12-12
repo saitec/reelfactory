@@ -329,7 +329,7 @@ pip install edge-tts           # online fallback
 
 ## Your footage, edited as text
 
-ReelFactory now carries [boring-tools](https://github.com/brookejlacey/boring-tools) by Brooke Lacey in [`cut/`](cut). It edits talking-head footage the way an agent edits code. The edit is a file. Every step reads one and writes the next.
+ReelFactory now carries [boring-tools](https://github.com/brookejlacey/boring-tools) by Brooke Lacey in [`cut/`](cut), tracked through our fork at [saitec/boring-tools](https://github.com/saitec/boring-tools). It edits talking-head footage the way an agent edits code. The edit is a file. Every step reads one and writes the next.
 
 ```
  raw takes ─► vad-spans ─► speech-spans ─► take-cutlist ─► cuts.tsv
@@ -366,7 +366,7 @@ node cli.mjs note 062 --promote                             # seen twice? it's a
               no ─► one note ─► seen twice ─► rule in the recipe ─► next reel starts fixed
 ```
 
-The rubric lives in [`evals/rubric.md`](evals/rubric.md). The why, with credit to Riley Brown and Hiten Shah, is in [`docs/CONTENT-FACTORY.md`](docs/CONTENT-FACTORY.md).
+The rubric lives in [`evals/rubric.md`](evals/rubric.md). The why, with credit to Riley Brown, Hiten Shah and Kyle Salazar, is in [`docs/CONTENT-FACTORY.md`](docs/CONTENT-FACTORY.md).
 
 ---
 
@@ -453,7 +453,7 @@ The [`skills/`](skills) folder holds drop-in skill files. Copy any folder into `
 | | |
 |---|---|
 | [docs/FACTORY.md](docs/FACTORY.md) | The content factory, gate by gate, drawn in ASCII |
-| [docs/CONTENT-FACTORY.md](docs/CONTENT-FACTORY.md) | Why edits are text, why every reel gets graded, how notes become rules |
+| [docs/CONTENT-FACTORY.md](docs/CONTENT-FACTORY.md) | Why edits are text, why every reel gets graded, how notes become rules, why references beat paragraphs |
 | [evals/rubric.md](evals/rubric.md) | The bar: story, pacing, brand, craft, proof |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Every module, the job lifecycle, the render loop and the audio mix |
 | [docs/STYLES.md](docs/STYLES.md) | All 143 styles with their category and technique |
