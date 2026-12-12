@@ -136,7 +136,7 @@ docs/        AGENT-GUIDE.md, img/
 templates/ catalog.json (template directory), GUIDANCE-SPEC.md, guidance/ This is a list of templates for the<id>.md, thumbs/<id>.webp (image representing 360 by 640)
              ref/<id>/, private/ (your own video reference, no commit)
 site/ build.mjs + src/ (introduction), dist/media (demo video, used as a sample image/video in UI if available)
-tools/       fetch_refs.py, batch-lumfin.mjs
+tools/       fetch_refs.py, study.py
 jobs/<id>/ job.json, PROMPT.md, brief.json scene/index.html preview.jpg out.mp4, log.txt (not committed) This is the first time I've seen this
 cli.mjs
 ```

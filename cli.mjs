@@ -8,7 +8,7 @@
 //   node cli.mjs list [--json]
 //   node cli.mjs show <jobId>
 //   node cli.mjs templates [--json]
-//   node cli.mjs edit <video> --style <id> [--music file] [--content "added"] [--names "Lumfin, ..."] [--target 45] [--draft] [--llm off] [--json] [--name of the player]
+//   node cli.mjs edit <video> --style <id> [--music file] [--content "added"] [--names "5aitec, ..."] [--target 45] [--draft] [--llm off] [--json] [--name of the player]
 //   node cli.mjs edit-revise <editId> "<edit request>" [--file f]   ·   edit-show <editId>   ·   edit-run <editId>   ·   edit-rm <editId>
 //   node cli.mjs pack inspect|install|list|rm|export ... (package model .reelpack, see: node cli.mjs pack)
 //   node cli.mjs learn <video> --kind template --consent [--name "…"] [--from 0] [--note "…"] [--no-test] [--json]

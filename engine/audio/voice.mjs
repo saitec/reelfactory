@@ -30,15 +30,8 @@ export function detectLang(text) {
   return /[a-z]{2}/i.test(s) ? 'en' : 'vi';
 }
 
-// How to read TTS; the text on screen stays the same. "Lumphin" is the only way to whisper it sounds right "Lumfin" (tried 7 ways).
+// How TTS should say things; the text on screen stays the same.
 const SAY = [
-  // founder key 28/11: ReelFactory = "Lum Riu", Lumtek = "Lulk", the creature LUM = "Lun"
-  [/\breels\.lumtek\.net\b/gi, 'the point of light'],
-  [/\breelfactory\b/gi, 'Lum Riu'],
-  [/\blumtek\b/gi, 'Lum Tếch'],
-  [/\blumfin\.net\b/gi, 'Lum fin with dots'],
-  [/\blumfin\b/gi, 'Lum phin'],
-  [/\blumi\b/gi, 'Lu mi'],
   [/&/g, ' and '],
   [/(\d+(?:[.,]\d+)?)\s*%/g, '$1 percent'],
 ];

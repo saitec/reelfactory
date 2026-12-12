@@ -29,7 +29,7 @@ For the newcomer, video speaks to the camera.
 ## Subtitles
 - Two or three letters at a time, white and black, yellow emphasis.
 - Key words: numbers, proper names, key words of sentences.
-- Correct the spelling of proper names/words that the receiver misspells (vd "always phine" → "Lumfin" if user dictates).
+- Correct the spelling of proper names/words that the receiver misspells (e.g. "five a tech" → "5aitec" if the user lists it).
 
 ## Zoom
 - Zoom in lightly (1.1x) on the most important word of an idea, at least 5 seconds apart, 3-8 times per minute.

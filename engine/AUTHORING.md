@@ -225,7 +225,7 @@ Guidance says "no music" and you're out `music` (so that `null`).
 "voice": { "speaker": "List", "lines": [ { "t": 0.4, "text": "Mid-month, money is flying. " }, { "t:" 6.0, "text":
 ```
 - Each line is a short sentence, the reading begins correctly `t`- Approximately 4.5 syllables per second: `t` of the back and front video.
-- It's a normal writing`Lumfin`, `5 million`); the engine changes its own name ("Lumphin") `"say": "..."`.
+- Write names and numbers normally (`5aitec`, `5 million`); to change how a line is spoken without changing the screen text, add `"say": "..."`.
 - `speaker` vietnamese (VieNeu): male `The Island` (default), `I'm going to go` (speaking slowly) `The Eternal Spring`, `State of the Union`; female `The Cup`, `The Legendary Jewel`, `The Page`, `Mai Anh` (news) `"engine": "edge"` to use edge-tts.
 - **English content** (without Vietnamese characters): write the words in English (~2.7 words/second), `speaker` english (Kokoro): female `af_heart` (US, by default), `af_bella` (US), `bf_emma` (UK); nam `am_michael` (US, low) `am_fenrir` (U.S., health), `bm_george` (UK, telling a story) Let it go `speaker` the engine chooses the language of words `%`, `$`, year of normal writing (`$4.99`, `12%`, `2024`The engine reads itself in English `pip install kokoro soundfile`; missing or faulty edge-tts automatically translate English.
 
