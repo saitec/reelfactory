@@ -26,11 +26,13 @@ It depends on the third-party software below. These packages are **not bundled i
 | Edit video, GPU only: `nvidia-cublas-cu12`, `nvidia-cudnn-cu12` | CUDA libraries for whisper on NVIDIA GPUs | NVIDIA proprietary license (redistribution terms of the CUDA/cuDNN EULA) |
 | Edit video model: [Whisper large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) (CTranslate2 conversion of OpenAI Whisper) | Vietnamese transcription | MIT |
 | Edit video models: MediaPipe BlazeFace short range, Selfie Segmenter, Selfie Multiclass 256×256, Face Landmarker (fetched into `edit/askeditor/models/`, SHA-256 pinned) | Face and person | Apache-2.0 (model cards) |
+| Cut models (boring-tools): whisper.cpp `ggml-small.en.bin`, MediaPipe BlazeFace short range, Face Landmarker (fetched into `BORING_TOOLS_MODEL_DIR`, default `~/.cache/boring-tools`, SHA-256 pinned, never committed) | Speech and face | MIT (whisper.cpp / Whisper weights), Apache-2.0 (MediaPipe model cards) |
 
 ## Files in this repository that are not MIT
 
 - `edit/askeditor/`: code copied from [AskEditor ai-video-editing-skills](https://github.com/AskEditor/ai-video-editing-skills) (commit `e20000b2`), © AskEditor, **MIT License** (`edit/askeditor/LICENSE`, `edit/askeditor/NOTICE.md`). LumReels' changes are listed in `edit/askeditor/VENDORED.md`.
 - `edit/askeditor/fonts/*`: Anton, DM Serif Display, Instrument Serif, Poppins, Caveat Brush, VT323, IBM Plex Mono from Google Fonts, SIL Open Font License 1.1 (an `OFL.txt` beside each). `edit/askeditor/fonts/BeVietnamPro/` is built at install time from `@fontsource/be-vietnam-pro` (OFL 1.1) and is not in the repository.
+- `cut/boring-tools/`: code copied from [boring-tools](https://github.com/brookejlacey/boring-tools) (commit `a881de22`), © 2026 Brooke Lacey, **MIT License** (`cut/boring-tools/LICENSE`). ReelFactory's changes are listed in `cut/VENDORED.md`.
 
 - `site/src/fonts/be-vietnam-pro-*.woff2`: Be Vietnam Pro, © The Be Vietnam Pro Project Authors, SIL Open Font License 1.1 (see `site/src/fonts/OFL.txt`).
 

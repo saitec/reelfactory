@@ -67,7 +67,7 @@ async function waitJob(id, ms, startStatus) {
 }
 
 const previews = new Map(); // jobId → Promise preview is running
-const server = new McpServer({ name: 'reelfactory', version: '0.2.0' });
+const server = new McpServer({ name: 'reelfactory', version: '0.3.0' });
 
 server.registerTool('list_templates', {
   title: 'List of video samples',
@@ -400,6 +400,73 @@ server.registerTool('get_edit', {
     }
     const v = editSummary(editId);
     return v ? { content: [json(v)] } : fail('No editing ' + editId);
+  } catch (e) { return fail(e.message); }
+});
+
+// ── Cut: your own footage, edited as text (boring-tools, vendored in cut/) ──
+server.registerTool('cut_doctor', {
+  title: 'Cut: is this machine ready?',
+  description: 'Checks what the footage tools need: Python 3.11+, the cut venv, ffmpeg, whisper-cli, the pinned models and an h264 encoder. Each missing piece comes with the fix. Setup itself (node cli.mjs cut setup) is for the person to run.',
+  inputSchema: {},
+}, async () => {
+  try { const { doctor, listTools } = await import('../cut/cut.mjs'); return { content: [json({ ...doctor(), tools: listTools() })] }; } catch (e) { return fail(e.message); }
+});
+
+server.registerTool('cut_tool', {
+  title: 'Cut: run one footage tool',
+  description: 'Runs one boring-tools step on local footage, e.g. vad-spans, speech-spans, take-cutlist, face-track, eyeline, subject-bounds, assemble-cuts, broll-screens, wall-graphics, caption-burn, wall-clean, verify, check-sync. Order and rules: skills/footage-cut/SKILL.md. Measure, never type numbers in. Nothing is finished until verify passes. Off a Mac, pass --x264 to assemble-cuts and caption-burn.',
+  inputSchema: {
+    tool: z.string().regex(/^[a-z][a-z-]+$/).describe('tool name from cut_doctor.tools'),
+    args: z.array(z.string().max(2000)).max(64).default([]).describe('arguments, exactly as the script takes them'),
+    cwd: z.string().optional().describe('working folder for relative paths (default: repo root)'),
+  },
+}, async ({ tool, args, cwd }) => {
+  try {
+    if (tool === 'download-models') return fail('Models are fetched once by the person: node cli.mjs cut setup');
+    const { runTool } = await import('../cut/cut.mjs');
+    const dir = cwd ? path.resolve(ROOT, cwd) : ROOT;
+    if (!fs.existsSync(dir)) return fail('no such folder ' + dir);
+    const r = runTool(tool, args, { cwd: dir });
+    const tail = (s) => s.split('\n').slice(-80).join('\n');
+    return { ...(r.code ? { isError: true } : {}), content: [json({ tool, code: r.code, stdout: tail(r.stdout), stderr: tail(r.stderr) })] };
+  } catch (e) { return fail(e.message); }
+});
+
+// ── Evals: the bar every reel clears before it ships (evals/rubric.md) ──
+server.registerTool('eval_reel', {
+  title: 'Grade a reel against the bar',
+  description: 'Measures a finished reel (size, fps, length, audio, a/v match, loudness) and records grades on story, pacing, brand, craft and proof, 1 to 5, where a 3 ships. Leave scores out to get the measurements and a blank sheet. Writes eval.json and eval.md next to the reel. deep=true also runs boring-tools verify, and check-sync when source and timeline are given.',
+  inputSchema: {
+    target: z.string().describe('job id or path to an mp4'),
+    ratio: z.enum(['9:16', '16:9', '4:3', '3:4', '1:1']).optional(),
+    maxSeconds: z.number().positive().optional(),
+    style: z.string().optional(),
+    scores: z.object({ story: z.number().min(1).max(5), pacing: z.number().min(1).max(5), brand: z.number().min(1).max(5), craft: z.number().min(1).max(5), proof: z.number().min(1).max(5) }).partial().optional(),
+    notes: z.object({ story: z.string(), pacing: z.string(), brand: z.string(), craft: z.string(), proof: z.string() }).partial().optional(),
+    deep: z.boolean().optional(),
+    source: z.string().optional(),
+    timeline: z.string().optional(),
+  },
+}, async ({ target, ...o }) => {
+  try { const { evalReel } = await import('../evals/eval.mjs'); return { content: [json(await evalReel(target, o))] }; } catch (e) { return fail(e.message); }
+});
+
+server.registerTool('log_note', {
+  title: 'Log a review note',
+  description: 'Logs a review note against a style. The second time the same note shows up for that style it is ready to become a rule; promote=true writes every ready note into templates/guidance/<style>.md, a "dont" into §11 and a "check" into §12. Promote only after the person agrees the note should be a rule.',
+  inputSchema: {
+    style: z.string().regex(/^[\w./-]+$/),
+    note: z.string().max(400).optional(),
+    kind: z.enum(['dont', 'check']).default('dont'),
+    jobId: z.string().optional(),
+    promote: z.boolean().optional(),
+  },
+}, async ({ style, note, kind, jobId, promote }) => {
+  try {
+    const N = await import('../evals/notes.mjs');
+    if (promote) return { content: [json(N.promote(style))] };
+    if (!note) return { content: [json({ due: N.due(style) })] };
+    return { content: [json(N.addNote(style, note, { kind, jobId: jobId || null }))] };
   } catch (e) { return fail(e.message); }
 });
 

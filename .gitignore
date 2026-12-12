@@ -50,3 +50,9 @@ edit/askeditor/models/
 edit/askeditor/.cache/
 edit/askeditor/fonts/BeVietnamPro/
 edits/
+
+# ReelFactory Cut (boring-tools): venv built by node cli.mjs cut setup, and its run output
+cut/.venv/
+cut/boring-tools/out/
+cut/boring-tools/work/
+!cut/boring-tools/tests/

@@ -138,6 +138,8 @@ The machine makes. A person chooses. Every place you steer is a gate, and each g
 | ⏱️ **3 seconds to 10 minutes** | Type `90` or `1:30`. Long reels get split into scenes. Every frame is a pure function of `t`, which keeps renders exact. |
 | 🔤 **Type that holds up** | 25 font families. Missing glyphs, text spilling out of frame and tiny type all get flagged before the render starts. |
 | ✂️ **Edit your own footage** (beta) | Drop in a talking-head clip and pick an edit style. It transcribes with Whisper, lets Claude cut pauses and retakes, then adds word-timed captions, punch-in zooms, a 9:16 reframe that follows your face, music ducked under your voice and sound effects. Revise in plain words, like "cut the first 3 seconds". |
+| 🪚 **Edits as text** (boring-tools inside) | Raw takes become `cuts.tsv`, then a frame-snapped `timeline.tsv`. Change a line, re-run, see the diff. Retakes grouped, faces tracked, eyelines matched, captions burned in one pass, brand cards timed off cut labels. Then `verify` and `check-sync` prove it: frame counts, a/v drift, lip sync per cut. |
+| 📏 **A bar for every reel** | `eval` grades story, pacing, brand, craft and proof, 1 to 5. A 3 ships. The machine measures size, length, audio and loudness. A note given twice for the same style becomes a rule in that style's recipe, so the next reel starts with it fixed. |
 
 ---
 
@@ -325,6 +327,49 @@ pip install edge-tts           # online fallback
 
 ---
 
+## Your footage, edited as text
+
+ReelFactory now carries [boring-tools](https://github.com/brookejlacey/boring-tools) by Brooke Lacey in [`cut/`](cut). It edits talking-head footage the way an agent edits code. The edit is a file. Every step reads one and writes the next.
+
+```
+ raw takes ─► vad-spans ─► speech-spans ─► take-cutlist ─► cuts.tsv
+                                                              │
+ face-track ─► eyeline ─► subject-bounds ─► assemble-cuts ◄───┘ ─► timeline.tsv + cut.mp4
+                                                              │
+ broll-screens ─► wall-graphics ─► caption-burn ─► verify ─► check-sync ─► draft
+```
+
+```bash
+node cli.mjs cut doctor          # what's ready, what's missing, the fix for each
+node cli.mjs cut setup           # once: venv, pinned deps, pinned models (~490 MB)
+node cli.mjs cut tools           # every step you can run
+node cli.mjs cut run vad-spans raw.mp4
+node cli.mjs cut verify out/*.mp4
+```
+
+It's Mac-first, because Apple's media engine is fast and free. Off a Mac, pass `--x264` to `assemble-cuts` and `caption-burn`. The playbook is [`skills/footage-cut`](skills/footage-cut/SKILL.md). What changed from upstream is in [`cut/VENDORED.md`](cut/VENDORED.md).
+
+## The bar, and how the factory learns
+
+A factory without a bar makes average stuff faster. So every reel gets graded before it goes to a person.
+
+```bash
+node cli.mjs eval <jobId>                                   # measure + a blank sheet to score
+node cli.mjs eval out.mp4 --story 4 --pacing 3 --brand 4 --proof 5 --pacing-note "hold the hook longer"
+node cli.mjs note 062 "Don't open on the logo."             # log a review note against a style
+node cli.mjs note 062 --promote                             # seen twice? it's a rule in 062.md now
+```
+
+```
+ render ─► eval ─► ships? ── yes ─► draft ─► person
+              │
+              no ─► one note ─► seen twice ─► rule in the recipe ─► next reel starts fixed
+```
+
+The rubric lives in [`evals/rubric.md`](evals/rubric.md). The why, with credit to Riley Brown and Hiten Shah, is in [`docs/CONTENT-FACTORY.md`](docs/CONTENT-FACTORY.md).
+
+---
+
 ## Connect your agent
 
 ```jsonc
@@ -348,6 +393,8 @@ pip install edge-tts           # online fallback
    set_audio       ─────────────────► new music / voice, no re-render
    get_job · list_jobs · list_voices · list_packs · inspect_pack
    edit_video · revise_edit · get_edit       (your own footage)
+   cut_doctor · cut_tool                     (footage as text, boring-tools)
+   eval_reel · log_note                      (the bar, and notes into rules)
 ```
 
 Then just talk to it: *"Every morning at 7, take the top story, make a 30-second reel in style 009 and put it in my Drive."*
@@ -369,7 +416,9 @@ The [`skills/`](skills) folder holds drop-in skill files. Copy any folder into `
    ├── reel-factory/          make a reel end to end: card → style → scene → render
    ├── scene-author/          write a scene that follows the contract, first try
    ├── style-recipe/          turn a reference into a new 12-section style recipe
-   └── factory-loop/          run a card through every gate and stop at drafts
+   ├── factory-loop/          run a card through every gate and stop at drafts
+   ├── footage-cut/           edit raw takes as text with boring-tools, verified
+   └── edit-evals/            grade every reel, turn repeated notes into rules
 ```
 
 ---
@@ -378,7 +427,7 @@ The [`skills/`](skills) folder holds drop-in skill files. Copy any folder into `
 
 ```
    reelfactory/
-   ├── cli.mjs                  make · rewrite · render · audio · edit · list · run-due
+   ├── cli.mjs                  make · rewrite · render · audio · edit · cut · eval · note · list
    ├── server/                  web app on :4400, REST API, system check, logs
    ├── mcp/server.mjs           MCP tools for agents
    ├── generator/               prompt builder, scene writers (api · claude · agent), job queue
@@ -390,6 +439,8 @@ The [`skills/`](skills) folder holds drop-in skill files. Copy any folder into `
    │   ├── thumbs/NNN.webp      one still per style
    │   └── GUIDANCE-SPEC.md     how to write a new recipe
    ├── edit/                    edit-your-footage pipeline (beta)
+   ├── cut/                     footage as text: cut.mjs bridge + boring-tools (MIT, vendored)
+   ├── evals/                   the bar: rubric, eval_reel, the note ledger
    ├── packs/                   share and install style packs
    ├── skills/                  Claude skill files
    └── docs/                    FACTORY · ARCHITECTURE · STYLES · DETAILS · AGENT-GUIDE
@@ -402,6 +453,8 @@ The [`skills/`](skills) folder holds drop-in skill files. Copy any folder into `
 | | |
 |---|---|
 | [docs/FACTORY.md](docs/FACTORY.md) | The content factory, gate by gate, drawn in ASCII |
+| [docs/CONTENT-FACTORY.md](docs/CONTENT-FACTORY.md) | Why edits are text, why every reel gets graded, how notes become rules |
+| [evals/rubric.md](evals/rubric.md) | The bar: story, pacing, brand, craft, proof |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Every module, the job lifecycle, the render loop and the audio mix |
 | [docs/STYLES.md](docs/STYLES.md) | All 143 styles with their category and technique |
 | [docs/DETAILS.md](docs/DETAILS.md) | `.env` options, the full CLI/REST/MCP reference, folder layout, adding a style |

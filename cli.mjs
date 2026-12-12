@@ -14,6 +14,7 @@
 //   node cli.mjs learn <video> --kind template --consent [--name "…"] [--from 0] [--note "…"] [--no-test] [--json]
 //   node cli.mjs drafts [--json]  ·  draft-show <id>  ·  draft-save <id> --slug <slug> --name "…"  ·  draft-rm <id>
 //   node cli.mjs voices [--json]   ·   voice-add <file> --name "Name" --consent [--text "word sample"] · voice-rename <id> "Name" · voice-rm is used <id>
+//   node cli.mjs cut doctor|setup|tools|run <tool> …   ·   eval <jobId|mp4>   ·   note <style> "<note>" [--promote]
 import fs from 'node:fs';
 import path from 'node:path';
 import { createJob, createJobs, parseTemplateIds, MAX_BATCH, runJob, renderJob, runDue, listJobs, readJob, readLog, jobPaths, loadCatalog, hasGuidance, exportOutput } from './generator/jobs.mjs';
@@ -88,7 +89,18 @@ function usage() {
                        Reply to ~/.reelfactory/drafts/<id>/ (replaced by REELFACTORY_HOME); reference video never included in the package.
   drafts [--json] draft-show <id> [--json] [--text] (in guidance matched with --text)
   draft-save <id> --slug <ten-ma> --name "Name" is saved as a template "My": make --template local.mine/<ten-ma>
-  draft-rm <id>        (reference video + transcript)`);
+  draft-rm <id>        (reference video + transcript)
+
+  Your own footage, edited as text (boring-tools inside, see skills/footage-cut)
+  cut doctor | setup | tools | run <tool> [args…] | verify <mp4…> | sync <source> <clip> --timeline <tsv>
+
+  Evals: the bar every reel clears before it ships (evals/rubric.md)
+  eval <jobId|file.mp4> [--ratio 9:16] [--max 60] [--style 062] [--story 4 --pacing 3 --brand 4 --proof 5]
+       [--story-note "…"] [--deep [--source raw.mp4 --timeline timeline.tsv]] [--json]
+                       measures size, fps, length, audio, a/v match, loudness. Writes eval.json + eval.md
+  note <style> "<note>" [--check] [--job <id>]   log a review note (a "don't", or a self-check with --check)
+  note <style> --promote                          seen twice? write it into templates/guidance/<style>.md §11/§12
+  note                                            notes waiting to become rules`);
 }
 
 async function learnCmd() {
@@ -203,6 +215,39 @@ async function packCmd() {
 }
 
 const readContent = (c) => (fs.existsSync(c) && fs.statSync(c).isFile() ? fs.readFileSync(c, 'utf8') : c);
+
+// Cut (boring-tools), evals and the note ledger. They return early so the rest of the CLI stays as it was.
+if (cmd === 'cut') {
+  const { cutCmd } = await import('./cut/cut.mjs');
+  try { process.exit(await cutCmd(process.argv.slice(3))); } catch (e) { console.error('cut: ' + e.message); process.exit(1); }
+}
+if (cmd === 'eval') {
+  if (!pos[0]) { usage(); process.exit(2); }
+  try {
+    const { evalReel } = await import('./evals/eval.mjs');
+    const scores = {}; const notes = {};
+    for (const k of ['story', 'pacing', 'brand', 'craft', 'proof']) {
+      if (opt[k] != null && opt[k] !== true) scores[k] = Number(opt[k]);
+      if (typeof opt[k + '-note'] === 'string') notes[k] = opt[k + '-note'];
+    }
+    const r = await evalReel(pos[0], { ratio: typeof opt.ratio === 'string' ? opt.ratio : undefined, maxSeconds: opt.max ? Number(opt.max) : undefined, style: typeof opt.style === 'string' ? opt.style : undefined, scores, notes, deep: !!opt.deep, source: typeof opt.source === 'string' ? opt.source : undefined, timeline: typeof opt.timeline === 'string' ? opt.timeline : undefined });
+    if (opt.json) out(r);
+    else { for (const c of r.measured.checks) console.log(`${c.ok ? '✓' : '✗'} ${c.name.padEnd(18)} ${c.value}  (want ${c.want})`); console.log(`\n${r.verdict}  →  ${r.files.md}`); }
+    process.exit(r.measured.pass ? 0 : 1);
+  } catch (e) { console.error('eval: ' + e.message); process.exit(1); }
+}
+if (cmd === 'note') {
+  try {
+    const N = await import('./evals/notes.mjs');
+    if (!pos[0]) { const d = N.due(); if (opt.json) out(d); else if (!d.length) console.log('No notes waiting to become rules.'); else for (const g of d) console.log(`${g.style}  ×${g.count}  [${g.kind}]  ${g.text}`); process.exit(0); }
+    if (opt.promote) { const r = N.promote(pos[0]); if (opt.json) out(r); else console.log(r.promoted.length ? `Wrote ${r.promoted.length} rule(s) into ${r.recipe}:\n` + r.promoted.map((x) => `  [${x.kind}] ${x.text}`).join('\n') : `Nothing to promote for ${pos[0]} yet.`); process.exit(0); }
+    const text = pos.slice(1).join(' ');
+    if (!text) { usage(); process.exit(2); }
+    const r = N.addNote(pos[0], text, { kind: opt.check ? 'check' : 'dont', jobId: typeof opt.job === 'string' ? opt.job : null });
+    if (opt.json) out(r); else console.log(r.ready ? `Logged. That's the ${r.seen}${r.seen === 2 ? 'nd' : 'th'} time for ${r.style}. Make it a rule: node cli.mjs note ${r.style} --promote` : `Logged for ${r.style}.`);
+    process.exit(0);
+  } catch (e) { console.error('note: ' + e.message); process.exit(1); }
+}
 
 try {
   if (cmd === 'rewrite') {
