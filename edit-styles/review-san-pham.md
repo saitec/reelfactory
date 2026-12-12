@@ -24,7 +24,7 @@
 
 To break the box, to rate things (phones, headphones, cosmetics, household items). Viewers need to know three things: how much, what's there, should I buy it? It opens with a price or an inquisitive comment, the middle is a plus/minus, and the end is a buy or no conclusion.
 
-## Cut it off
+## Cut
 - No greetings, no repeats, when the box is being moved, no more than a second.
 - Keep every price, parameter, plus or minus, compare to other machines.
 - No omission of the last sentence, no omission.
@@ -36,7 +36,7 @@ To break the box, to rate things (phones, headphones, cosmetics, household items
 ## Zoom
 - Push lightly 1.08 x for 1.4 seconds when the speaker is lifting the product up or saying a large plus/minus. 5-10 times per minute, with an interval of ≥ 4 seconds.
 
-## Painting
+## Graphics
 - The price: `price_tag` it's time to say the price `label` The guy says old price and new price `old`.
 - Specifications (battery, RAM, screen and weight): `spec_table`, the current line after the word, up to six lines.
 - Compared to competitors by a number of criteria: `compare`, `winner` it's like a compliment.
@@ -48,14 +48,14 @@ To break the box, to rate things (phones, headphones, cosmetics, household items
   - Speakers who don't conclude do NOT stick stickers, write reasons in notes.
 Say "more than 7 million" and the label says 7 million, not 7.2.
 
-## The sound
+## Sound effects
 - Self-tagging code: "swoosh" when the sign is in, "stamp" when the price stamp and sticker are pressed, "tick" every line of the checklist.
 - You add no more than two pops when you open the box or unpack.
 
-## The music
+## Music
 - "playful" (marimba) −24 dB, low when speaking.
 
-## Control yourself
+## Self-check
 - There's a price_tag if you say the price.
 - The last sticker matches the speaker's conclusion.
 - The graphic does not overwhelm the product you are holding in your hand.

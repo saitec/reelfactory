@@ -27,7 +27,7 @@
 
 Give me one tip ("how to block in-app withdrawals", "folding shirts for 3 seconds"). Release 12 to 20 seconds, no more. Hook is the benefit of the tip (≤ 2 seconds), body is the way to do it, end is the result. There's no introduction, there's no follow up.
 
-## Cut it off
+## Cut
 - The most cutting of the genre, omitting greetings, quotes, repeats, buffers, follow/like.
 - Clip has a lot of tips: just keep the best ones or user-generated ones.
 - Each how-to sentence keeps the verb + object, leaving an explanatory sentence if the total is over 20 seconds.
@@ -43,18 +43,18 @@ Give me one tip ("how to block in-app withdrawals", "folding shirts for 3 second
 ## Zoom
 - 1.25 x short (0.5 seconds) punches at each verb manipulation and number. 20-35 times per minute (i.e. 5-9 punches for a 15 second clip), spaced ≥ 1.5 seconds apart.
 
-## Painting
+## Graphics
 - Hook 0-2 seconds: temporary use one `title_card` in the first word that is kept, `kicker` "Baby of the 15th", `title` = benefit of the tip ≤ 28 characters, `until` When the engine is running, `hook.text` if you're going to do this, get rid of this card.
 - The end result: one `sticker` ≤ 16 characters taken from the word ("SONG!", "FOREIGN OF MONEY").
 
-## The sound
+## Sound effects
 - Code automatically "bubbles" every zoom, "zaps" when the tag is hooked in, "stamps" when the sticker is pressed.
 - You added "success" to the last one.
 
-## The music
+## Music
 - "playful" (marimba, 112 BPM) −20 dB, quickly interrupted when the clip is over (fade 0.6 seconds).
 
-## Control yourself
+## Self-check
 - Total holding time ≤ 20 seconds (previously in second hand marks the first and last words held minus omissions).
 - That's a trick. There are ways to make it so the audience can follow.
 - The hook is in the first two seconds.

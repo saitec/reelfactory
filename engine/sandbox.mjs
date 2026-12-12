@@ -176,7 +176,7 @@ function reelfactoryGuard() {
     if ((w === 'beforebegin' || w === 'afterend') && p && nodeType.call(p) !== 9) {
       return insertBefore.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), w === 'beforebegin' ? this : nextSibling.call(this));
     }
-    return iah.call(this, pos, s); // wrong position · no father: let the original report error
+    return iah.call(this, pos, s); // wrong position · no parent: let the original report error
   });
   // setHTMLUnsafe · parseHTMLUnsave is built by declaring shadow root (querySelectorAll not displayed) → go to innerHTML path
   if (E.setHTMLUnsafe) lock(E, 'setHTMLUnsafe', function (v) { setInner.call(this, v); });

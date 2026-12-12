@@ -21,7 +21,7 @@
 
 For story time, tell a true story ("when I got scammed for $20 million"... The viewer stays to see how the story ends, keeping track of the narrator's rhythm and breathing. It opens with a question or an intriguing result, the middle is a development, and the end is a twist or lesson.
 
-## Cut it off
+## Cut
 - Leave the recitation, the recording, the "uh-oh" stand alone.
 - Do not cut the pause before a deliberate turn ("and... you know what?")
 - Keep the details of the story alive, even if it sounds like a joke.
@@ -37,20 +37,20 @@ For story time, tell a true story ("when I got scammed for $20 million"... The v
 - Zoom in on the B-word of the most intense part: when the story is about to turn, when the speaker is telling something unexpected. 2-5 times per minute, at least 8 seconds apart.
 - The normal part of the frame is still.
 
-## Painting
+## Graphics
 The human face is the main character.
 
-## The sound
+## Sound effects
 - Four tops, only in the expensive places:
   - "riser" in the words about 1.5 seconds before the roll,
   - "impact" or "heartbeat" right off the top,
   - "ding" in the last sentence.
 - No sound on the zoom.
 
-## The music
+## Music
 - "tense" to minus 26 dB, low when speaking.
 
-## Control yourself
+## Self-check
 - Re-read the rest of the story: beginning, middle and end.
 - The stop before the overturn is still intact.
 - Zoom and noise are concentrated, unevenly distributed.

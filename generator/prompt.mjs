@@ -94,7 +94,7 @@ export function slimAuthoring(authoring, guidance) {
   const tech = techniquesOf(guidance);
   const gl = tech.some((t) => /three|webgl|shader/i.test(t));
   return join(sections(authoring).filter((s) => {
-    if (/^## 7\. Quy trình/.test(s.head)) return false; // matches the steps in the subject
+    if (/^## 7\. The process/.test(s.head)) return false; // same steps as the task list in this prompt
     const sub = s.head.match(/^### (10\.\d+)/);
     if (sub && THREE_ONLY.includes(sub[1]) && !gl) return false;
     return true;
@@ -150,13 +150,13 @@ ${job.content}
 
 ## The steps (in the right order)
 1. Carefully read GUIDANCE (below) and AUTHORING (below).
-Remove "content box" from user content according to §3 of the guidance. Write Vietnamese with enough characters. If you need numbers, TRUE (add formula + assumption)\`brief.json\`:
+2. Pull the content slots out of the user content according to §3 of the guidance. Write Vietnamese with enough characters. If you need numbers, TRUE (add formula + assumption)\`brief.json\`:
    \`{ "templateId": "${job.templateId}", "durationS": ${D}, "slots": { <slot name>: <value> }, "calc": { "formula": "...", "assumptions": "...", checks: "..." }, "notes": "where to draw/measure" }\`
    The content without the mandatory cells is placed in a logical position and written into notes.
-Three, write\`scene/index.html\` according to AUTHORING (required frame, all frames are functions of t, use only ./lib, no network call) and GUIDANCE §4 - §8. ${scaleNote}
-Running with Bash (without PowerShell): \`node ../../engine/preview.mjs scene -o preview.jpg\`
-5. ${job.hasRef ? 'Open up `preview.jpg` and `ref-sheet.jpg` (Video reference, same 4x4 grid) placed side by side.' : 'Open up `preview.jpg` (this model is not accompanied by a reference photo: compare with the description of §4 - §7 of the guidance).'} Answer each sentence of §12 "Self-control" (yes/no) +control: sufficient Vietnamese characters without cut marks, brief matching data, no framing elements, no copy of the example words of §3 into the video.
-Six, correct the "no" and go back to step four ${full ? 2 : 1} the repair circle.
+3. Write \`scene/index.html\` according to AUTHORING (required frame, all frames are functions of t, use only ./lib, no network call) and GUIDANCE §4 - §8. ${scaleNote}
+4. Preview with Bash (not PowerShell): \`node ../../engine/preview.mjs scene -o preview.jpg\`
+5. ${job.hasRef ? 'Open up `preview.jpg` and `ref-sheet.jpg` (Video reference, same 4x4 grid) placed side by side.' : 'Open up `preview.jpg` (this model is not accompanied by a reference photo: compare with the description of §4 - §7 of the guidance).'} Answer each question of §12 "Self-check" (yes/no) +control: sufficient Vietnamese characters without cut marks, brief matching data, no framing elements, no copy of the example words of §3 into the video.
+6. Fix every "no" and go back to step 4, at most ${full ? 2 : 1} repair round(s).
 No MP4 rendering, ending with 5-8 lines: self-checking results of the last round, missing spots.
 ${full ? '' : `
 ## Compress (each call to the tool costs a token: as few calls as possible)

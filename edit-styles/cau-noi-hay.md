@@ -25,7 +25,7 @@
 
 For inspirational clips, life advice, memorable quotes. The entire clip leads to ONE key phrase, which is in bold type in the middle of the frame like a quote, and the video behind it dark and blurry. Hook is a short problem statement or story, end is the full keynote, 15-40 seconds long.
 
-## Cut it off
+## Cut
 - Leave out the greeting, the recitation, the buffer, the recording.
 - Keep the pace slow: silence less than 0.7 seconds to complete.
 - The key is to keep the wording, not cutting any letters in a sentence, even auxiliaries.
@@ -40,16 +40,16 @@ For inspirational clips, life advice, memorable quotes. The entire clip leads to
 ## Zoom
 - Push very slowly 1.10x for 6 seconds, placed at the beginning of the key phrase (requires one punch), plus a maximum of 1-2 punches in the emotional cue.
 
-## Painting
+## Graphics
 The key is the only diagram.
 
-## The sound
+## Sound effects
 - Max two, "riser" in the first word about a second and a half before the key phrase, "chime" at the beginning of the key phrase.
 
-## The music
+## Music
 - "piano" (slow piano, 70 BPM, no drums) −25 dB, fade three seconds at the end.
 
-## Control yourself
+## Self-check
 - The notes are right `QUOTE:` just one sentence, six to 25 words.
 - The key is not cut.
 - There's a zoom at the beginning of the keyword.

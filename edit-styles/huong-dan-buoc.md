@@ -24,7 +24,7 @@
 
 Cho tutorial: install an app, cook a meal, open an account, adjust settings. The viewer follows, so he knows where he is and how far. Open with the result to be achieved ("3 steps to"...), middle is step by step in order, end is the result or note.
 
-## Cut it off
+## Cut
 - Leave the rest of it, the shooting part, from the buffer.
 - Keep every step, even the short one.
 - Keep the button names, menu names, numbers (temperature, minute, amount) in plain English.
@@ -38,7 +38,7 @@ Cho tutorial: install an app, cook a meal, open an account, adjust settings. The
 ## Zoom
 - Light push of 1.06 times when the speaker points to a screen or object at work. 2-5 times per minute, ≥ 7 seconds apart. No punch.
 
-## Painting
+## Graphics
 - One step at a time `title_card` in the speaker's word for start ("one step", "first", "next", "then"):
   - `kicker`"THE first", "The second"... in the right order,
   - `title`: the task must be ≤ 28 characters, starting with a verb ("Open app, go to Settings").
@@ -47,14 +47,14 @@ Cho tutorial: install an app, cook a meal, open an account, adjust settings. The
 - End of clip one `checklist` the steps you've taken, `ok: true`Each word is up to 30 characters `word` are all at the end of a sentence, at least 0.4 seconds apart.
 - When the engine has a stepbar (`stepTracker`), the steps tick gradually in the upper corner throughout the clip; the final checklist remains.
 
-## The sound
+## Sound effects
 - Code automatically clicks when the card enters, ticks every checklist idea.
 - You added "success" to the last sentence.
 
-## The music
+## Music
 - "chill" (lofi) −26 dB, low to avoid interfering with the instructions.
 
-## Control yourself
+## Self-check
 - The number of BACK cards is the number of steps a speaker takes, in the right order, no skipping numbers.
 - The name of the button/menu on the tab is spelled as it appears on screen (according to the user's own name).
 - The last checklist is the number of steps.

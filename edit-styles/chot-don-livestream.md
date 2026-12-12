@@ -25,7 +25,7 @@
 
 For clips cut from the livestream sale: you know, introductions, quotes, offers, calls for orders. In short 30-45 seconds, the viewer must remember the name of the dish, price, and order. Hook is a price quote or an attention-grabbing offer, body is something special, end is a call to order.
 
-## Cut it off
+## Cut
 - Long live streams: keep only the one product talk, skip reading the name of the viewer, greeting new people, answering unrelated questions, talking about other products.
 - Cut out the catchphrases, from the buffer, "wait for little sister", "life lag".
 - Keep the price, old/new prices, gifts, quantity left, order form.
@@ -38,7 +38,7 @@ For clips cut from the livestream sale: you know, introductions, quotes, offers,
 ## Zoom
 - Punch 1.18x in the price sign, "off", when the seller lifts the product. 10-18 times per minute, at intervals of ≥ 2.5 seconds.
 
-## Painting
+## Graphics
 - The price: `price_tag` in the price itself, `label` = product name ≤ 24 characters. The seller says the original price and fills it in `old` (the value of the horizontal root).
 - Reduce the percentage, the amount left, the gift rate: `counter` if the seller tells you the number.
 - The mail listing is as follows: `checklist` `ok: true`.
@@ -48,14 +48,14 @@ For clips cut from the livestream sale: you know, introductions, quotes, offers,
   - No call, then put on the last sentence.
 - The correct price: "199 thousand" → value 199, suffix "look"; "1 million 2" → 1.2 million.
 
-## The sound
+## Sound effects
 - Code automatically appends "pop" to each zoom, "stamp" when the price stamp/sticker is pressed, "coin" when the number counts.
 - You add "ding" to "give" or "freeship".
 
-## The music
+## Music
 - "upbeat" −20 dB, louder than other types for session market air, lowering itself when speaking.
 
-## Control yourself
+## Self-check
 - There's at least one price tag, matching numbers.
 - Conditions remain intact in the holding area.
 - Sticker calls in the last four seconds.

@@ -34,7 +34,7 @@ job {templateId, content, durationS=8 (3 seconds → 10 minutes; "90" or "1:30")
   ─ generator/prompt.mjs: PROMPT.md = content + templates/guidance/ This is the first time I've seen this<id>.md + engine/AUTHORING.md + common rules
       ─ auto : api (with key) → claude (with claude command) → manual
       ─ api : Anthropic Messages API: GEN_MODEL writes brief.json + scene; REVIEW_MODELE looks at preview.jpg (+ ref-sheet.jpg if the machine has one),
-      │ contrast §12 Self-checking, correction ≤ 2 rounds. Token + cost recorded in job.json (usage)
+      │ contrast §12 Self-check, correction ≤ 2 rounds. Token + cost recorded in job.json (usage)
       ├─ claude : claude -p trong jobs/<id>/, only read/write/edit + 2 node preview/render commands
       ─ manual (= agent) : stop at waiting_agent; agent outside the submit_scene · write file and then render
   ─ engine/preview.mjs → preview.jpg (grid 4 x 4 frames 0.0 · 0.5 · ... · 7.5s) + check the font + catch shader error

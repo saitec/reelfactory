@@ -3,7 +3,7 @@
   "id": "top-danh-sach",
   "name": "Top N",
   "nameEn": "Top N list",
-  "summary": "\3" way...\", \"5 error...\": tag #1 #2 #3, the final summary,
+  "summary": "\"3 ways…\", \"5 mistakes…\": #1 #2 #3 cards, a recap at the end",
   "summaryEn": "\"3 ways…\", \"5 mistakes…\": #1 #2 #3 cards, recap at the end",
   "version": 1,
   "order": 6,
@@ -24,7 +24,7 @@
 
 Give me a clip that lists three ways, five errors, four apps. The viewer counts items, so the order number must be clearly visible each time. It opens with a subject statement and the number N, in the middle is each item in order, at the end is the summary or most memorable item.
 
-## Cut it off
+## Cut
 - Leave the greeting, channel introduction, recap, from the buffer.
 - Each item retains: item name + 1-2 explanatory sentences.
 - Never leave out the number sequence ("second is", "last resort") because the graphics stick to it.
@@ -37,7 +37,7 @@ Give me a clip that lists three ways, five errors, four apps. The viewer counts 
 - Punch 1.15 x short (0.6 seconds) in the first letter of each section and in the stronger word in the explanatory part. 8-15 times per minute, spaced ≥ 3 seconds apart.
 - Zoom in on the graphics card. The code surrenders to the graphics.
 
-## Painting
+## Graphics
 - One each `title_card`, `at` = the first word of the speaker ("first", "number one", "way 1"), `until` = the end of a sentence with the item name.
   - `kicker`"#1, #2", #3"... in the order you say it.
   - `title`: item name ≤ 28 characters, spelled out ("No purchase of contribution").
@@ -48,14 +48,14 @@ Give me a clip that lists three ways, five errors, four apps. The viewer counts 
 - Clip "wrong/shouldn't" and checklist `ok: false` (X)
 The number on the card must match the word, and if the speaker counts backwards (#5 → #1) then the card counts backward.
 
-## The sound
+## Sound effects
 - Code automatically "swipe" at each zoom, "whoosh" when title_card is entered, "tick" every checklist idea.
 - You add "success" to the last word of a clip if it's positive advice.
 
-## The music
+## Music
 - "retro-8bit" is −23 dB.
 
-## Control yourself
+## Self-check
 - Enough N title_card tags for N items, no missing, no matching numbers.
 - The last checklist is in the same order as the card.
 - There are no two big paintings.
