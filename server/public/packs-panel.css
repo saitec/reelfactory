@@ -10,7 +10,6 @@
 .pack-act { display: flex; gap: 8px; }
 .pack-act .ghost { min-height: 44px; margin: 0; }
 .top .packs-open { align-self: center; min-height: 44px; margin: 0 0 0 auto; }
-.top .packs-open + .lang-sw { margin-left: 0; }
 
 dialog.pk-dlg { width: min(720px, calc(100vw - 16px)); max-width: none; max-height: min(88vh, 900px); max-height: min(88dvh, 900px); padding: 0; overflow: hidden; display: none; flex-direction: column; }
 dialog.pk-dlg[open] { display: flex; }
