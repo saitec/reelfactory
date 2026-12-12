@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 def load_clone(tts, c, cache):
-    """Humanized voice → kwargs for tts.infer (cache in process following the ref.wav path)".""
+    """Humanized voice → kwargs for tts.infer (cache in process following the ref.wav path)."""
     key = c["wav"]
     if key in cache:
         return cache[key]

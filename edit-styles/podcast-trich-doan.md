@@ -26,7 +26,7 @@
 
 Cutting the best, complete idea from a long talk (podcast, interview, live stream) to 40-60 second shorts. Select a paragraph that has a clear statement, reasoning or example, and conclude with a key phrase. The opening paragraph should be a curious or strongly worded statement by the speaker, not open with the interviewer's quote ("What do you think about"...) if it is longer than three seconds.
 
-## Cut it off
+## Cut
 The speaker switches to another subject in between, leaving the side branch, returning to the main point.
 - Leave the rest of the sentence out, from the stand-alone pad, the "yes, yes" of the listener creeping in.
 - Keep the pace: keep silence under 0.45 seconds to complete, don't try to cut it too fast.
@@ -41,18 +41,18 @@ The speaker switches to another subject in between, leaving the side branch, ret
 Only 1-3 very slow pushes per minute, placed in the key or where the speaker is lowering his voice.
 - 15 seconds apart, no zooming in on the lead question.
 
-## Painting
+## Graphics
 - That's right `title_card` the first word is kept: `kicker` is the name of the programme or speaker (≤ 20 characters, taken from command/proper name), `title` is the main point of the paragraph written in short sentences ≤ 28 characters (vd "Do not buy a house before 30").
 - `until` the current code holds up to 14 seconds; when the engine has a title pin (`pinFirst`), the card is fixed on top throughout the clip.
 No more graphics, no show name `kicker`.
 
-## The sound
+## Sound effects
 - Code itself with a small "whoosh" when the title tag is inserted, plus no extra, very light "ding" in the key phrase if it's really expensive.
 
-## The music
+## Music
 - No music by default: voice is the main one.
 
-## Control yourself
+## Self-check
 - It sounds like a whole passage from beginning to end: open, reason, key.
 - The title on the card is true, not too loud.
 - Zoom ≤ 3 times the clip.

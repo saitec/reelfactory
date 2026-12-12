@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check the new version on GitHub before running the app (npm start called "prestart").
+// Check GitHub for a newer version and offer to pull it. Run it yourself: npm run update (npm start no longer does this).
 // node scripts/update.mjs: check, if there is a new version then ask for an update (default Yes)
 // node scripts/update.mjs --json : only checks, prints JSON (server used to display notifications in the interface)
 // node scripts/update.mjs --yes: any new version is updated, no questions asked

@@ -23,7 +23,7 @@
 
 For clip review of hardware, price, product comparison (people talk about graphics card, price, performance, has a computer/keyboard in the frame). Short 30-60 second "news" type: each speaker figure appears as a graph (count, column chart, comparison table, parameters table, price stamp), the viewer listens to a circuit and sees the number.
 
-## Cut it off
+## Cut
 - Cut out all the repetition, the slang, the long-channel greeting, the line about the shoot.
 - No "uh, uh, uh"... at the end of the sentence.
 - Never leave out numbers, product names, units, negatives.
@@ -33,7 +33,7 @@ For clip review of hardware, price, product comparison (people talk about graphi
 - Added emphasis: product name, keyword ("up", "down", "out").
 - Correct the wrong product name/headphone term according to the list of proper names (vd "voltage" → "VGA", "5060T" → "5060 Ti").
 
-## Painting
+## Graphics
 - When the speaker reads a memorable number (value, %, FPS, capacity): `counter` or `price_tag` it's time to say that number.
 - When the speaker compares 2-5 products by number (price, FPS): `bar_chart`, each column pops up at the right time to mention that product.
 - Comparing two products by multiple criteria: `compare` (A versus B), the current trend in terms of criteria.
@@ -52,6 +52,6 @@ For clip review of hardware, price, product comparison (people talk about graphi
 - Big graphics with "whoosh", numbers/stamps with "pop"/"stamp", checklist of "tick" each idea (self-added code).
 - The lofi is below the voice, lowering itself when speaking.
 
-## Control yourself
+## Self-check
 - Each graph has a number, the speaker said that number (or wrote "prefix").
 - No graphics, no subtitles, no writing.

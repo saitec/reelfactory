@@ -21,7 +21,7 @@
 
 For a regular vlog, coffee, cleaning, a day at work. Chill, take your time. The viewers stay for the air. Keep the scenery and surround sound, just cut out the real damage. When selecting a passage: hook is a beautiful moment or a cute natural phrase, end is a light ending.
 
-## Cut it off
+## Cut
 Just leave out the obvious and the "back" part.
 - NO, not the buffer, laughter, "um" when you're thinking: that's the nature of vlogging.
 - Silent intervals less than 1.5 seconds to complete.
@@ -36,16 +36,16 @@ Just leave out the obvious and the "back" part.
 ## Zoom
 - Almost none, but a maximum of one or two very slow pushes per minute in beautiful scenes or emotional phrases.
 
-## Painting
+## Graphics
 - I didn't.
 
-## The sound
+## Sound effects
 - Two, very light: "sparkle" in the sweet moment, "chime" at the end.
 
-## The music
+## Music
 - "chill" (lofi, coal disc sound) −19 dB, higher than other types because of the air part.
 
-## Control yourself
+## Self-check
 - The clip sounds natural, no continuous jumps.
 - No laughter or sympathy.
 - Zoom rate ≤ 2 per minute.

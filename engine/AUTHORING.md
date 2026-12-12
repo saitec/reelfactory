@@ -175,7 +175,7 @@ Don't write `await VideoScene.fontsReady(...)` I'll call you later `define`: the
 2. Write `scene/index.html` according to section 4 - Section 8 of the guidance.
 3. `node ../../engine/preview.mjs scene -o preview.jpg` (from job directory) → grid 4 x 4 16 frames evenly spaced (8s → 0.0 · 0.5 · ... · 7.5s), same shape `ref-sheet.jpg` of the sample.
    You want to check the wording in a full-size frame: `node ../../engine/preview.mjs scene --frame 3.5 -o khung.jpg` The line `FONT_…` in the output is a font error to be corrected.
-4. Opened `preview.jpg` + `ref-sheet.jpg`, answer each yes/no question in section 12 "Self-control" of the guidance.
+4. Opened `preview.jpg` + `ref-sheet.jpg`, answer each yes/no question in section 12 "Self-check" of the guidance.
 5. Render: `node ../../engine/render.mjs scene -o out.mp4` The system runs automatically after you're done.
 
 ## 8. Wrong or right
@@ -225,11 +225,11 @@ Guidance says "no music" and you're out `music` (so that `null`).
 "voice": { "speaker": "List", "lines": [ { "t": 0.4, "text": "Mid-month, money is flying. " }, { "t:" 6.0, "text":
 ```
 - Each line is a short sentence, the reading begins correctly `t`- Approximately 4.5 syllables per second: `t` of the back and front video.
-- It's a normal writing`Lumfin`, `5 million`); the engine changes its own name ("Lumphin") `"say": "..."`.
+- Write names and numbers normally (`5aitec`, `5 million`); to change how a line is spoken without changing the screen text, add `"say": "..."`.
 - `speaker` vietnamese (VieNeu): male `The Island` (default), `I'm going to go` (speaking slowly) `The Eternal Spring`, `State of the Union`; female `The Cup`, `The Legendary Jewel`, `The Page`, `Mai Anh` (news) `"engine": "edge"` to use edge-tts.
 - **English content** (without Vietnamese characters): write the words in English (~2.7 words/second), `speaker` english (Kokoro): female `af_heart` (US, by default), `af_bella` (US), `bf_emma` (UK); nam `am_michael` (US, low) `am_fenrir` (U.S., health), `bm_george` (UK, telling a story) Let it go `speaker` the engine chooses the language of words `%`, `$`, year of normal writing (`$4.99`, `12%`, `2024`The engine reads itself in English `pip install kokoro soundfile`; missing or faulty edge-tts automatically translate English.
 
-Lessons from 104 test scenes
+## 10. Lessons from 104 test scenes
 Extract from the build a complete template library (each template 1 scene 8 seconds, rendered on machine without GPU leaving).
 
 ### 10.1 Three.js color is dark/silver

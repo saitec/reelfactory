@@ -211,7 +211,7 @@ server.registerTool('preview_job', {
     if (include_reference && fs.existsSync(ref)) {
       content.push(text('ref-sheet.jpg, a video reference of the same grid shape:'), { type: 'image', data: fs.readFileSync(ref).toString('base64'), mimeType: 'image/jpeg' });
     }
-    content.push(text('Contrast §12 Self-control in guidance. Edit is submit_scene; fine is render_job.'));
+    content.push(text('Contrast §12 Self-check in guidance. Edit is submit_scene; fine is render_job.'));
     return { content };
   } catch (e) { return fail(e.message); }
 });

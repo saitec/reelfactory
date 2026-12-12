@@ -3,7 +3,7 @@
   "id": "quan-diem-gat",
   "name": "point of sharpness",
   "nameEn": "Hot take",
-  "Summary: The sharpest stick pulls up the head, punches, zooms in strongly",
+  "summary": "The sharpest line pulled to the front, punchy captions, strong zooms",
   "summaryEn": "Spiciest line pulled to the front, slam captions, hard zooms",
   "version": 1,
   "order": 10,
@@ -25,7 +25,7 @@
 
 For hot take, debate ("saving is useless if"...", "don't listen to home buying advice"). The most controversial statement should be heard first, then the argument. When selecting a passage: hook is the most harsh commentary (≤ 4 seconds), body is 2-3 reasons, end is the keyword challenging the viewer.
 
-## Cut it off
+## Cut
 - Cut very tightly: leave out greetings, greetings ("just from a personal point of view"... if long), replies, from the buffer.
 - The code silence is too short, the beat is so fast, it doesn't let you breathe.
 - No negation, condition ("if", "unless") because omitting would be a misinterpretation and a false statement.
@@ -40,17 +40,17 @@ For hot take, debate ("saving is useless if"...", "don't listen to home buying a
 - Punch 1.35 times (0.7 seconds) at the heaviest letter per line. 15-25 times a minute, ≥ 2 seconds apart.
 - The hook always has a zoom on the hardest word.
 
-## Painting
+## Graphics
 - 1–2 `sticker` short letters ≤ 16 characters in hooks and key phrases, taken from the speaker's own words ("SAI BÉT", "DO NOT BUY").
 
-## The sound
+## Sound effects
 - Code automatically applies "punch" to each zoom, "impact" when the sticker is pressed.
 - You add "boom" to the end of a hook and up to one "braam" to the key.
 
-## The music
+## Music
 - "epic" (drums) - 22 dB, low when speaking.
 
-## Control yourself
+## Self-check
 - The notes have lines `HOOK:` it's just a whole sentence, ≤ 4 seconds.
 - The restraint is not cut off by the change of meaning.
 - No individual or group-specific attacks.

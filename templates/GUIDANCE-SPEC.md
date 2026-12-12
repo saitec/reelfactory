@@ -33,29 +33,29 @@ duration_s: 8
 narration: false # original sample has no reading (assessed as described)
 ---
 
-## 1. One word
+## 1. One line
 What's this video about, what channel/industry, what stops the viewer.
 
-## 2. What's the content?
+## 2. Fits the content
 3-5 tiles: the type of content that is included in this template is acceptable; 1-2 tiles: type not acceptable.
 
-## 3. The contents
+## 3. Content slots
 The first line of the entry is always: "Examples are for understanding cell formatting only; do not copy examples into video"
 Table: name of parenthesis | you have to? | limits (number of characters, number of lines, data type) | for example, the neutral (not taking the word from the video reference).
 This is what the AI has to extract from user content before it builds.
 
-## Four, the shape
+## 4. Visual style
 The color bar (hex + role), the font (the most recent Google font), the material/texture,
 the lines, the light, the grain, the depth.
 
-## Five, you know
+## 5. Layout
 Areas on the 1080 x 1920 frame in % (top-down), where what lies, safe margin.
 
-## 6. The timeline
+## 6. Timeline
 Rhythm chart: seconds | what's going on? | which element is in/out? | easing, length.
 Cover all 0-8s, and mark the hook (0-1s), climax, and final frame.
 
-## 7. The laws of motion
+## 7. Motion rules
 General rhythm (after a new element), characteristic easing, continuous background movement,
 the camera, the shift.
 
@@ -66,13 +66,13 @@ the trick is to create texture by procedure (not using external images), formula
 ## 9. Sound (suggested)
 What kind of background music, what pitch, whether there are lyrics and how the voice is.
 
-##10. When content is longer than eight seconds
+## 10. When content is longer than 8 seconds
 How to replicate into multiple scenes: which scenes repeat, what holds through, how to transition.
 
-Don't do that
+## 11. Don't
 3-6 errors will make the video deviate from the sample style.
 
-## 12. Self-control
+## 12. Self-check
 Five to eight yes/no questions to compare the frames you just built with the samples.
 ```
 

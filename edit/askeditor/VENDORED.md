@@ -2,7 +2,7 @@
 
 - The source: https://github.com/AskEditor/ai-video-editing-skills, commit `e20000b262fb5f2b7e0e87f9354d44bc00e545ca` (expired November 28, 2026)
 - Licensed under the MIT license`LICENSE`, © AskEditor). Font OFL 1.1 (each font has `OFL.txt` the model is loaded at installation, each model retains its own license (`NOTICE.md`).
-- The transcript: `fx/core/` (all of it), `fx/effects/{__init__,options,clean_cut,captions,qc_check}.py`, `fx/run.py`, `fx/meta.py`, `effects/{clean-cut,captions,qc-check}/effect.json`, `fonts/`, `requirements.txt`The other 38 effects are not recorded.
+- What was copied: the `fx/core/` modules that `edit/py/reeledit.py` reaches (17 unreachable ones, plus `fx/run.py` and `fx/meta.py`, were removed in the unslop pass; the import graph is walked from reeledit.py, fonts.py, `-m fx.core.models` and the three effects), `fx/effects/{__init__,options,clean_cut,captions,qc_check}.py`, `effects/{clean-cut,captions,qc-check}/effect.json`, `fonts/`, `requirements.txt`The other 38 effects are not recorded.
 - ReelFactory is calling this line `edit/py/reeledit.py` (not through `fx/run.py`).
 
 ## Where ReelFactory fixed it (marked) `[ReelFactory]` in the code)

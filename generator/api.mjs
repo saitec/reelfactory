@@ -1,6 +1,6 @@
 // "api" mode: directly calls the Anthropic Messages API (SDK @anthropic-ai/sdk, anthropic-version 2026-10-21 is the SDK's default).
 // 1) GEN_MODEL (default claude-haiku-5-5) writes brief.json + scene/index.html from PROMPT.md + the original grid image of the sample.
-// 2) Engine preview → REVIEW_MODEL (defined claude-opus-5-5) see preview.jpg next to ref-sheet.jpg, cross section §12 Self-checking
+// 2) Engine preview → REVIEW_MODEL (defined claude-opus-5-5) see preview.jpg next to ref-sheet.jpg, cross section §12 Self-check
 // return "OK" or edit the HTML. Two rounds maximum.
 // Key is taken from ANTHROPIC_API_KEY (key entered in app > environment variable > .env, see config.mjs). Never write the key to log/file
 // Key rejected (401/403) → returns { authError: true } so that jobs.mjs passes to Claude Code if the machine has one (like rewrite.mjs).
@@ -128,7 +128,7 @@ The current scene (scene/index.html):
 ${html}
 \`\`\`
 ${pv.ok ? '' : 'Preview is not running, error: ' + pv.errors.join('; ') + '\n'}
-Compare FIG 1 to FIG 2 and guidance. Answer each of the 12 questions "Self-control" (yes/no) + control: the Vietnamese characters are full of uncut marks, the numbers are correctly brief, no framing elements, same substance as the pattern.
+Compare FIG 1 to FIG 2 and guidance. Answer each of the 12 questions "Self-check" (yes/no) + control: the Vietnamese characters are full of uncut marks, the numbers are correctly brief, no framing elements, same substance as the pattern.
 - If all sentences are "yes" and there is no obvious error: write a checklist and the last line is correct:
 - If there's an error: write a short checklist, and then return ALL the corrected index.html in one block \`\`\`html. Keep the AUTHORING contract (VideoScene.define, ./lib, not called to network).` },
       ];

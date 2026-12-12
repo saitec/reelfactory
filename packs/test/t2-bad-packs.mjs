@@ -28,15 +28,15 @@ const cases = [
   ['slug "../x"', variant((p) => { p.items[0].slug = '../x'; }), /slug/],
   ['slug "child"', variant((p) => { p.items[0].slug = 'con'; }), /slug/],
   ['by "local"', variant((p) => { p.id = 'local.thu'; }), /local/],
-  ['by "reelfactory" unsigned', variant((p) => { p.id = 'reelfactory.gia-mao'; }), /chữ ký/],
-  ['text is <script>', variant((p) => withText(p, 'template', (t) => t.replace('Don\'t do that', '<script>alert(1)</script>\n\nDon\'t do that'))), /thẻ HTML/],
-  ['text has URL', variant((p) => withText(p, 'template', (t) => t.replace('Don\'t do that', 'See also https://example.com/x\n\n## 11. Do not do it'))), /URL/],
-  ['text has U+202E', variant((p) => withText(p, 'template', (t) => t.replace('Don\'t do that', 'abc‮def\n\nDon\'t do that'))), /ẩn\/đảo chiều/],
-  ['preset "accent":"red;} body{display:none"', variant((p) => withText(p, 'edit-style', (t) => t.replace(/"accent":\s*"#[0-9A-Fa-f]{6}"/, '"accent": "red;} body{display:none"'))), /accent: màu/],
-  ['preset has __proto__', variant((p) => withText(p, 'edit-style', (t) => t.replace('"version": 1,', '"version": 1, "__proto__": { "polluted": true },'))), /khoá cấm/],
+  ['by "reelfactory" unsigned', variant((p) => { p.id = 'reelfactory.gia-mao'; }), /signature/],
+  ['text is <script>', variant((p) => withText(p, 'template', (t) => t.replace('## 11. Don\'t', '<script>alert(1)</script>\n\n## 11. Don\'t'))), /HTML tag/],
+  ['text has URL', variant((p) => withText(p, 'template', (t) => t.replace('## 11. Don\'t', 'See also https://example.com/x\n\n## 11. Don\'t'))), /URL/],
+  ['text has U+202E', variant((p) => withText(p, 'template', (t) => t.replace('## 11. Don\'t', 'abc‮def\n\n## 11. Don\'t'))), /hidden/],
+  ['preset "accent":"red;} body{display:none"', variant((p) => withText(p, 'edit-style', (t) => t.replace(/"accent":\s*"#[0-9A-Fa-f]{6}"/, '"accent": "red;} body{display:none"'))), /accent: the right color/],
+  ['preset has __proto__', variant((p) => withText(p, 'edit-style', (t) => t.replace('"version": 1,', '"version": 1, "__proto__": { "polluted": true },'))), /prohibited key/],
   ['he\'s the SVG', variant((p) => { p.items[0].thumb = svg; }), /WebP/],
   ['file 13 MB', Buffer.concat([Buffer.from(JSON.stringify(base).slice(0, -1) + ',"pad":"'), Buffer.alloc(13 * 1024 * 1024, 97), Buffer.from('"}')]), /MB/],
-  ['201 items', variant((p) => { const t = p.items[0]; p.items = Array.from({ length: MAX_ITEMS + 1 }, (_, i) => ({ ...t, slug: `mau-${String(i).padStart(3, '0')}` })); }), /tối đa 200/],
+  ['201 items', variant((p) => { const t = p.items[0]; p.items = Array.from({ length: MAX_ITEMS + 1 }, (_, i) => ({ ...t, slug: `mau-${String(i).padStart(3, '0')}` })); }), /maximum 200/],
 ];
 
 console.log(`== T2: ${cases.length} I'm going to have to get you some help${HOME})`);
@@ -51,7 +51,7 @@ for (const [name, buf, re] of cases) {
   let threw = null;
   try { installPack(r); } catch (e) { threw = e.message; }
   const hit = r.report.errors.find((e) => re.test(e));
-  check(r.report.errors.length > 0 && !!threw && !!hit, `${name}Rejected`, (hit || r.report.errors[0] || 'KHÔNG CÓ LỖI').slice(0, 120));
+  check(r.report.errors.length > 0 && !!threw && !!hit, `${name}Rejected`, (hit || r.report.errors[0] || 'NO ERROR').slice(0, 120));
   fs.rmSync(f, { force: true });
 }
 const after = fs.existsSync(packsDir()) ? fs.readdirSync(packsDir()) : [];

@@ -293,7 +293,7 @@ npm install      # copies three/gsap and 25 font families
 npm start        # opens http://127.0.0.1:4400
 ```
 
-`npm start` checks GitHub for a newer version first and offers to update. The UI also shows a banner when an update lands. Skip with `REELFACTORY_SKIP_UPDATE=1`, auto-accept with `REELFACTORY_AUTO_UPDATE=1`.
+`npm start` just starts the app. To pull a newer version, run `npm run update` (auto-accept with `REELFACTORY_AUTO_UPDATE=1`). The UI shows a banner when one lands.
 
 Pick a style, type your content, choose length, music and voice, then hit **Create video**.
 

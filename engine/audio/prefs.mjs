@@ -32,8 +32,8 @@ export const EDGE_VOICES = [
   { id: 'edge:en-GB-SoniaNeural', name: 'Sonia (UK, female, edge-tts)', gender: 'female', region: 'UK', style: 'I need life', engine: 'edge', lang: 'en' },
   { id: 'edge:en-GB-RyanNeural', name: 'Ryan (UK, nam, edge-tts)', gender: 'nam', region: 'UK', style: 'I need life', engine: 'edge', lang: 'en' },
 ];
-export const VOICE_SAMPLE_TEXT = 'Hello, this is Lumfin\'s voice test.';
-export const VOICE_SAMPLE_TEXT_EN = 'Hi there, this is a voice sample from Lumfin. Save twelve percent more every month.';
+export const VOICE_SAMPLE_TEXT = 'Hello, this is a ReelFactory voice test.';
+export const VOICE_SAMPLE_TEXT_EN = 'Hi there, this is a ReelFactory voice sample. Save twelve percent more every month.';
 /* * Listen to the language of your voice */
 export const sampleTextFor = (voice) => (voiceLang(voice) === 'en' ? VOICE_SAMPLE_TEXT_EN : VOICE_SAMPLE_TEXT);
 export { voiceLang, detectLang };

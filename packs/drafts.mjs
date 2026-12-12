@@ -328,7 +328,7 @@ Work directory: read/write files only in this folder (./...).
 - \`guidance.md\`The current guidance\`SPEC.md\`The mold.
 
 ## Do it
-Answer each of the guidance's §12 "Self-control" questions (yes/no) when viewing the test.
+Answer each of the guidance's §12 "Self-check" questions (yes/no) when viewing the test.
 List up to six of the most important FUNDAMENTAL deviations (color, composition, rhythm, material, typeface, movement).
 3. Ghi \`review.json\`: \`I'm not sure what you mean\`.
 Fourth correction\`guidance.md\` (Rewrite the entire file) to reduce deviations in the following configuration: only modify GUIDANCE (more specific rules, clearer measurements), keep the SPEC.md template correct (frontmatter + correct 12 items), 80-160 lines. It's not fixed unless there's a significant deviation.

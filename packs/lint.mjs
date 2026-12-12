@@ -2,7 +2,7 @@
 // lintGuidance(md) → {errors[], warnings[], frontmatter, text} (text = standardized version of NFC + \n)
 // lintEditStyle(md) → {errors[], warnings[], preset, guide, text} (presets are set to the safe range)
 //   lintWebp(buf)       → {errors[], width, height}
-// Run it on the original sample: node packs/lint.mjs (143 guidance + 14 correcting ways 0 errors)
+// Run it on the built-in set: node packs/lint.mjs (143 guidance + 14 edit styles, 0 errors)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,9 +22,9 @@ export const FRONTMATTER_KEYS = ['id', 'title', 'category', 'genre', 'technique'
 export const FRONTMATTER_OPTIONAL = ['blurb'];
 export const CATEGORIES = ['faceless', 'ads', 'multi-style', 'viet-nam'];
 export const TECHNIQUES = ['svg', 'dom', 'canvas2d', 'webgl-shader', 'three'];
-export const SECTIONS = ['1. One word', '2. What content', '3. Contents', '4. The style of the form', '5. The Father', '6. Timeline',
-  '7. The Law of Motion', '8. How to code', 'Sound (suggested)', 'When content is longer than eight seconds', '11. Do not do it', '12. Self-control'];
-export const STYLE_SECTIONS = ['Cắt', 'Subtitles', 'Zoom', 'Painting', 'Zoom and voice', 'The sound', 'Nhạc', 'Self-control'];
+export const SECTIONS = ['1. One line', '2. Fits the content', '3. Content slots', '4. Visual style', '5. Layout', '6. Timeline',
+  '7. Motion rules', '8. How to code', '9. Sound (suggested)', '10. When content is longer than 8 seconds', "11. Don't", '12. Self-check'];
+export const STYLE_SECTIONS = ['Cut', 'Subtitles', 'Zoom', 'Graphics', 'Zoom and sound', 'Sound effects', 'Music', 'Self-check'];
 /* * Subtitle type is in the engine (check edit/captions-hf.mjs LOOKS), the subtitle style is selected only one of these types (until finished V6). */
 export const CAPTION_LOOKS = ['sach-gon', 'thong-tin-do-hoa', 'phu-de-nay-mau', 'podcast-trich-doan', 'ke-chuyen', 'top-danh-sach', 'review-san-pham',
   'huong-dan-buoc', 'ban-tin-nhanh', 'quan-diem-gat', 'chot-don-livestream', 'vlog-nhe', 'meo-15s', 'cau-noi-hay'];
@@ -300,23 +300,23 @@ if (path.resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
   const gs = fs.readdirSync(gdir).filter((f) => f.endsWith('.md'));
   for (const f of gs) {
     const r = lintGuidance(fs.readFileSync(path.join(gdir, f)));
-    if (r.errors.length) { bad++; console.log(`I know ${f}: ${r.errors.join(' | ')}`); }
+    if (r.errors.length) { bad++; console.log(`bad ${f}: ${r.errors.join(' | ')}`); }
     if (r.warnings.length) warn++;
   }
   const sdir = path.join(ROOT, 'edit-styles');
   const ss = fs.readdirSync(sdir).filter((f) => f.endsWith('.md'));
   for (const f of ss) {
     const r = lintEditStyle(fs.readFileSync(path.join(sdir, f)), { slug: f.slice(0, -3) });
-    if (r.errors.length) { bad++; console.log(`I know ${f}: ${r.errors.join(' | ')}`); }
-    for (const w of r.warnings.filter((x) => x.startsWith('preset'))) console.log(`it's tight ${f}: ${w}`);
+    if (r.errors.length) { bad++; console.log(`bad ${f}: ${r.errors.join(' | ')}`); }
+    for (const w of r.warnings.filter((x) => x.startsWith('preset'))) console.log(`clamped ${f}: ${w}`);
     if (r.warnings.length) warn++;
   }
   for (const d of [path.join(ROOT, 'templates', 'thumbs'), path.join(sdir, 'thumbs')]) {
     for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.webp'))) {
       const r = lintWebp(fs.readFileSync(path.join(d, f)));
-      if (r.errors.length) { bad++; console.log(`Look at him ${f}: ${r.errors.join(' | ')}`); }
+      if (r.errors.length) { bad++; console.log(`bad thumb ${f}: ${r.errors.join(' | ')}`); }
     }
   }
-  console.log(`${gs.length} guidance + ${ss.length} how to set up + photo: ${bad} the file is faulty, ${warn} the file has words that need to be read carefully`);
+  console.log(`${gs.length} guidance + ${ss.length} edit styles + thumbs: ${bad} files with errors, ${warn} files with words to read carefully`);
   process.exit(bad ? 1 : 0);
 }

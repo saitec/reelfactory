@@ -27,7 +27,7 @@
 
 For news, updates ("gold price today", "new law from 1/7", "app X just changed fees"). Fast paced, the text runs like a television newsreel, with the viewer catching up in 30 to 45 seconds. It opens with the headline and the most important number, middle is detail, end is "how it affects you".
 
-## Cut it off
+## Cut
 - Cutting it: no greetings, channel introductions, retweets, comments that are not informative.
 - The code silence is very short.
 - Never leave out: number, effective date, name of agency/company, negative.
@@ -41,21 +41,21 @@ For news, updates ("gold price today", "new law from 1/7", "app X just changed f
 ## Zoom
 - Short punch of 1.08 x 0.5 seconds on each number and every news story 12 to 20 times per minute, at intervals of ≥ 2.5 seconds.
 
-## Painting
+## Graphics
 - First word retained: `sticker` "ON" (or "OFF", "OFF" if the message is not folded), 1.5-2 seconds.
 - A prime number (price, percentage, penalty rate): `counter` that's the word.
 - The price changes through the graphs (yesterday, today): `line_chart`Compared to 2 to 4 sides: `bar_chart`.
 - Multiple news in one clip: each story after the first `title_card`, `kicker` "TIN 2", "TIN 3", `title` summary of ≤ 28 characters.
 The date is written as a word, not an extra year.
 
-## The sound
+## Sound effects
 - Code automatically "glitch" when the sticker is pressed, "whoosh" when the board comes in.
 - You add "notification" at the beginning of every new story.
 
-## The music
+## Music
 - "news" (news, steady + pad, 120 BPM) −22 dB, low when speaking.
 
-## Control yourself
+## Self-check
 - The TIN sticker is in the first two seconds.
 - All the numbers in the subtitles and graphics match words.
 - Clip out ≤ 60 seconds; if too much, leave the background, keep the main.

@@ -19,7 +19,7 @@
 
 It's a kind of "footprint" for the business, financial channels. Fast paced, every 1-2 seconds there's a zoom, subtitles in between the big letters, words that are talking pop up and change color.
 
-## Cut it off
+## Cut
 - Cutting: cut out all the repetition, the bad language, the talking about the shoot, the cushion, the rude greeting at the beginning if you don't mean it.
 - The code silence is too short.
 - Don't leave out the connotations.
@@ -31,9 +31,9 @@ It's a kind of "footprint" for the business, financial channels. Fast paced, eve
 ## Zoom
 Zoom in on most strong words, 1.2-2 seconds apart, 25-45 times a minute.
 
-## The sound
+## Sound effects
 You can add "pop" or "ding" to the key numbers (a few at most).
 
-## Control yourself
+## Self-check
 - The restraint must be meaningful.
 - Zoom doesn't fall into the buffer.

@@ -15,11 +15,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mark { width: 14px; height: 24px; background: var(--accent); border-radius: 3px; }
 .tag { margin: 0; color: var(--ink-2); font-size: 15px; }
 /* language switch VI | EN */
-.lang-sw { margin-left: auto; align-self: center; display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
-.lang-sw button { min-width: 44px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--ink-3); font: 600 13px/1 var(--mono); letter-spacing: .06em; cursor: pointer; transition: background .15s, color .15s; position: relative; }
-.lang-sw button::before { content: ''; position: absolute; inset: -4px 0; } /* area of clicks ≥ 44px */
-.lang-sw button:hover { color: var(--ink); }
-.lang-sw button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "jobs compose" "pick compose"; gap: 24px; padding: 16px 24px 48px; }
 .pick { grid-area: pick; } .compose { grid-area: compose; } .jobs { grid-area: jobs; }

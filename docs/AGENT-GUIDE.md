@@ -165,7 +165,7 @@ The button **Rewrite the script** (Content box): The AI places the content you t
 
 Job is now labeled **I have an appointment** by the time it's time, the app will be self-contained.
 
-![Job list: status, player, cost](img/ui-danih-sach-job.png)
+![Job list: status, player, cost](img/ui-job-list.png)
 
 By order:
 ```powershell
