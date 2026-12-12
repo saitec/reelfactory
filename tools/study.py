@@ -56,7 +56,7 @@ def probe(video: Path) -> dict:
 
 
 def grab(video: Path, start: float, dur: float, fps: float, w: int, h: int, gray: bool) -> np.ndarray:
-    """The frame has contracted to w x h (black border buffer if different in proportion) at fps for the pre → array (n, h, w[, 3]) uint8""
+    """The frame has contracted to w x h (black border buffer if different in proportion) at fps for the pre → array (n, h, w[, 3]) uint8"""
     pix = "gray" if gray else "rgb24"
     vf = f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2"
     p = run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-t", f"{dur}", "-i", str(video), "-vf", vf,
