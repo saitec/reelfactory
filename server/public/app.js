@@ -99,7 +99,7 @@
     tx.textContent = '';
     // u.changes[0] is the commit header, which keeps the same
     tx.append(t('update.text', { n: u.behind, first: u.changes && u.changes[0] ? u.changes[0] : '' }));
-    const c = document.createElement('code'); c.textContent = 'npm start';
+    const c = document.createElement('code'); c.textContent = 'npm run update';
     tx.append(c, t('update.after'));
   }
   async function checkVersion(retry = 3) {

@@ -9,8 +9,8 @@
     'top.tag': 'Pick a template, paste your text, AI builds the scenes. Out comes a 1080×1920 vertical MP4, or 16:9, 4:3, 3:4.',
 
     'update.hide': 'Dismiss',
-    'update.text': (v) => `${v.n} new update${S(v.n)} for ReelFactory${v.first ? ` (${v.first}${v.n > 1 ? ', …' : ''})` : ''}. Quit the app and run `,
-    'update.after': ' to update.',
+    'update.text': (v) => `${v.n} new update${S(v.n)} for ReelFactory${v.first ? ` (${v.first}${v.n > 1 ? ', …' : ''})` : ''}. Quit the app, run `,
+    'update.after': ', then start it again.',
 
     'tabs.aria': 'Mode',
     'tabs.tpl': 'From a template',

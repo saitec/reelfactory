@@ -1,6 +1,6 @@
 # ReelFactory, the detail document
 
-[← About the readme](../readme.md)
+[← Back to the README](../README.md)
 
 ## Running range
 Running locally on a machine (running on Windows 11). Server only binds 127.0.0.1.
